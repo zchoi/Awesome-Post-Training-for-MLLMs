@@ -35,6 +35,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## News
 
+- **2026-12-01** — Added representative conference backfills **NoisyRollout** (NeurIPS 2025) and **PIVOT** (ICLR 2026), plus selected preprint backfills **DuoAlign**, **RAVEC**, **Single-Layer VLA**, and **LightDecision-1**. Updated **VideoChat-Flash** to ICLR 2026 and its formal-publication affiliations.
 - **2026-11-29** — Added **ZINA** (CVPR 2026) as a representative conference backfill, and selected preprint backfills **Uni-MOPD**, **MemRU**, **GlanceNav**, **Trusting Imagined Futures**, **HumblePRM**, and **DailySafe**.
 - **2026-11-27** — Added representative conference backfills **URSA** (NeurIPS 2025) and **Hallucination-as-Cue** (CVPR 2026), plus selected preprint backfills **UnifiedReward**, **CaptionOPD**, **MSPO**, **Spatial-Zero**, **AOVO**, and **Piccolo**.
 - **2026-11-25** — Added **ThinkMorph-SSL** (NeurIPS 2026), the **ASTERISM**, **Search-RSI**, and **RoboHarness-RL** preprints, and representative conference backfills **3DThinker** (CVPR 2026), **MIA-DPO**, and **TLDR** (ICLR 2025). Search-RSI is a recent retrospective backfill.
@@ -127,6 +128,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2403-03003"></a>**Feast Your Eyes: Mixture-of-Resolution Adaptation for Multimodal Large Language Models**<br><sub>Xiamen University</sub> | ICLR 2025 | [Paper](https://arxiv.org/pdf/2403.03003) · [Code](https://github.com/luogen1996/LLaVA-HR) |
 | <a id="paper-2311-07575"></a>**SPHINX: The Joint Mixing of Weights, Tasks, and Visual Embeddings for Multi-modal Large Language Models**<br><sub>Shanghai AI Laboratory；MMLab, CUHK；ShanghaiTech University</sub> | arXiv 2023 | [Paper](https://arxiv.org/pdf/2311.07575) · [Code](https://github.com/Alpha-VLLM/LLaMA2-Accessory) |
 | [↗ MMFineReason: Closing the Multimodal Reasoning Gap via Open Data-Centric Methods](#paper-2601-21821) | NeurIPS 2026 | — |
+| <a id="paper-2611-37375"></a>**LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model**<br><sub>The Chinese University of Hong Kong, Tsinghua University, The University of Hong Kong, Central South University, Shanghai Jiao Tong University, LIGHTSPEED, Independent Researcher</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.37375) · [Code (inference)](https://github.com/LightDecision/lightdecision-1) · [Project](https://lightdecision.github.io/) · [Hugging Face (4B)](https://huggingface.co/shenjunhao/lightdecision-1-4b) · [Hugging Face (27B)](https://huggingface.co/shenjunhao/lightdecision-1-27b) |
 
 ---
 
@@ -166,6 +168,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2611-19388"></a>**SARGO: Agreement-Gated Reinforcement and Suppression via On-Policy Self-Guidance for Visual Hallucination Mitigation**<br><sub>Tsinghua Shenzhen International Graduate School, Tsinghua University, Harbin Institute of Technology, Shenzhen</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.19388) |
 | <a id="paper-2602-01769"></a>**IRIS: Implicit Reward-Guided Internal Sifting for Mitigating Multimodal Hallucination**<br><sub>Westlake University, Sony Research</sub> | ICML 2026 | [Paper](https://arxiv.org/abs/2602.01769) · [Code](https://github.com/TAGI-AISafety/IRIS_ICML26) |
 | <a id="paper-rlsf-v-mitigating-hallucinations-in-mllms-via-fuzzy-semantic-self-feedback"></a>**RLSF-V: Mitigating Hallucinations in MLLMs via Fuzzy Semantic Self-Feedback**<br><sub>Sichuan University, Tianfu Jincheng Laboratory</sub> | ICML 2026 | [Paper](https://proceedings.mlr.press/v306/he26ap.html) · [Code](https://github.com/XLearning-SCU/RLSF-V) · [Hugging Face](https://huggingface.co/collections/XLearning-SCU/rlsf-v) |
+| <a id="paper-2611-36933"></a>**One Model, Two Modes: Joint Safety Alignment for Hybrid-Thinking Vision-Language Models**<br><sub>University of Science and Technology of China, Hefei University of Technology, Beijing Zhongguancun Academy, Zhongguancun Institute of Artificial Intelligence</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.36933) |
 
 ### Multimodal Direct Preference Optimization
 
@@ -194,6 +197,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2509-25717"></a>**Importance Sampling for Multi-Negative Multimodal Direct Preference Optimization**<br><sub>University of California San Diego, Adobe Research</sub> | ICLR 2026 | [Paper](https://arxiv.org/abs/2509.25717) · [Proceedings](https://proceedings.iclr.cc/paper_files/paper/2026/hash/9c96dc3dec4c634c608b1cb4d6eeeae0-Abstract-Conference.html) |
 | <a id="paper-2501-16629"></a>**CHiP: Cross-modal Hierarchical Direct Preference Optimization for Multimodal LLMs**<br><sub>National University of Singapore, Fudan University, Eastern Institute of Technology, Ningbo</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2501.16629) · [Code](https://github.com/LVUGAI/CHiP) |
 | <a id="paper-2410-17637"></a>**MIA-DPO: Multi-Image Augmented Direct Preference Optimization For Large Vision-Language Models**<br><sub>Shanghai Jiao Tong University, Shanghai AI Laboratory, The Chinese University of Hong Kong, MThreads, Inc, Shanghai Innovation Institute, CPII under InnoHK</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2410.17637) · [Code](https://github.com/Liuziyu77/MIA-DPO) · [Project](https://liuziyu77.github.io/MIA-DPO/) · [Data](https://huggingface.co/datasets/laolao77/MIA-DPO) |
+| <a id="paper-2510-16333"></a>**RL makes MLLMs see better than SFT**<br><sub>KAIST, NAVER AI Lab</sub> | ICLR 2026 | [Paper](https://arxiv.org/abs/2510.16333) · [Code](https://github.com/junha1125/PIVOT) · [Project](https://june-page.github.io/pivot/) |
 
 ---
 
@@ -234,6 +238,8 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2604-03179"></a>**Understanding the Role of Hallucination in Reinforcement Post-Training of Multimodal Reasoning Models**<br><sub>University of North Carolina at Chapel Hill, University of Science and Technology of China, Arizona State University, Honda Research Institute, USA</sub> | CVPR 2026 | [Paper](https://arxiv.org/abs/2604.03179) |
 | <a id="paper-2501-04686"></a>**Unlocking Multimodal Mathematical Reasoning via Process Reward Model**<br><sub>Tsinghua University, ByteDance, Ping An Technology (Shenzhen) Co., Ltd., Zhejiang University</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2501.04686) · [Code (inference)](https://github.com/URSA-MATH/URSA-MATH) · [Project](https://ursa-math.github.io/) · [SFT data](https://huggingface.co/datasets/URSA-MATH/MMathCoT-1M) · [PRM data](https://huggingface.co/datasets/URSA-MATH/DualMath-1.1M) · [Policy model](https://huggingface.co/URSA-MATH/URSA-8B-PS-GRPO) · [Reward model](https://huggingface.co/URSA-MATH/URSA-RM-8B) |
 | <a id="paper-2611-32687"></a>**Are We Rewarding the Wrong Module? Module-Specific Policy Optimization for Multimodal Reinforcement Learning**<br><sub>Yonsei University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.32687) |
+| <a id="paper-2504-13055"></a>**NoisyRollout: Reinforcing Visual Reasoning with Data Augmentation**<br><sub>National University of Singapore, Sea AI Lab</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2504.13055) · [Code](https://github.com/WuWei-AI-Lab/NoisyRollout) · [Hugging Face](https://huggingface.co/xyliu6/NoisyRollout-Geo3k-7B) |
+| <a id="paper-2611-29142"></a>**RAVEC: Reward-Aligned Visual Evidence Correction**<br><sub>University of Maryland, College Park; Fudan University; City University of Hong Kong; The Hong Kong University of Science and Technology (Guangzhou); The Chinese University of Hong Kong, Shenzhen; Johns Hopkins University; Shanghai Innovation Institute; University of Chinese Academy of Sciences; Macao Polytechnic University; Xiangtan University; Shenzhen Research Institute of Big Data</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.29142) · [Project](https://yangjj007.github.io/ravec/) |
 
 ### Thinking with Images
 
@@ -318,6 +324,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2611-33687"></a>**Read Before You Use: Improving Visual Memory Utilization in Vision-Language Models**<br><sub>Seoul National University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.33687) · [Project](https://memru-proj.github.io/) |
 | <a id="paper-2611-30900"></a>**GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind**<br><sub>University of Central Florida, VinMotion, University of Southern California</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.30900) · [Code (evaluation)](https://github.com/GlanceNav/GlanceNav) · [Project](https://glancenav.github.io/) |
 | <a id="paper-2611-04873"></a>**Trusting Imagined Futures: Auditing Imagined Rewards for VLA Post-Training**<br><sub>Beijing University of Posts and Telecommunications, ShiFang Technology Inc., Institute of Automation, Chinese Academy of Sciences, Wuhan Electric Power Technical College</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.04873) |
+| <a id="paper-2611-37735"></a>**Reinforcement Learning for VLAs Requires Updating Only a Single Layer**<br><sub>Peking University, Stanford University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.37735) |
 
 ---
 
@@ -375,7 +382,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2408-10188"></a>**LongVILA: Scaling Long-Context Visual Language Models for Long Videos**<br><sub>NVIDIA, MIT</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2408.10188) · [Code](https://github.com/NVlabs/VILA/tree/main/longvila) |
 | <a id="paper-2406-16852"></a>**Long Context Transfer from Language to Vision**<br><sub>LMMs-Lab, S-Lab, Nanyang Technological University, Singapore University of Technology and Design</sub> | TMLR 2025 | [Paper](https://arxiv.org/abs/2406.16852) · [Code](https://github.com/EvolvingLMMs-Lab/LongVA) |
 | <a id="paper-2403-18406"></a>**An Image Grid Can Be Worth a Video: Zero-shot Video Question Answering Using a VLM**<br><sub>Seoul National University</sub> | IEEE Access 2024 | [Paper](https://arxiv.org/abs/2403.18406) · [Code](https://github.com/imagegridworth/IG-VLM) |
-| <a id="paper-2501-00574"></a>**VideoChat-Flash: Hierarchical Compression for Long-Context Video Modeling**<br><sub>Shanghai AI Laboratory, Nanjing University, Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shanghai Innovation Institute</sub> | arXiv 2025 | [Paper](https://arxiv.org/abs/2501.00574) · [Code](https://github.com/OpenGVLab/VideoChat-Flash) |
+| <a id="paper-2501-00574"></a>**VideoChat-Flash: Hierarchical Compression for Long-Context Video Modeling**<br><sub>Shanghai AI Laboratory, Nanjing University, Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</sub> | ICLR 2026 | [Paper](https://arxiv.org/abs/2501.00574) · [Code](https://github.com/OpenGVLab/VideoChat-Flash) |
 
 ---
 

@@ -35,6 +35,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## News
 
+- **2026-12-05** — Added the visual-perception-reward **Perception-R1** (ICLR 2026) as a representative conference backfill, plus the **AdaOPD** and **CritiqueWheel** preprints as retrospective backfills.
 - **2026-12-03** — Added representative conference backfills **Perception-R1** (perception policy), **Q-Insight**, and **OpenVLThinker** (NeurIPS 2025), plus **Safety Mirage** (ICLR 2026), and selected preprints **VEP-RL**, **TROD**, **TGR-Reliance**, and **Visual Grounding Safety**. Earlier preprints are retrospective backfills.
 - **2026-12-01** — Added representative conference backfills **NoisyRollout** (NeurIPS 2025) and **PIVOT** (ICLR 2026), plus selected preprint backfills **DuoAlign**, **RAVEC**, **Single-Layer VLA**, and **LightDecision-1**. Updated **VideoChat-Flash** to ICLR 2026 and its formal-publication affiliations.
 - **2026-11-29** — Added **ZINA** (CVPR 2026) as a representative conference backfill, and selected preprint backfills **Uni-MOPD**, **MemRU**, **GlanceNav**, **Trusting Imagined Futures**, **HumblePRM**, and **DailySafe**.
@@ -246,6 +247,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2504-07954"></a>**Perception-R1: Pioneering Perception Policy with Reinforcement Learning**<br><sub>Huazhong University of Science and Technology, Beijing University of Posts and Telecommunications, StepFun, Johns Hopkins University, Tsinghua University</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2504.07954) · [Code (grounding training/evaluation)](https://github.com/linkangheng/PR1) · [Hugging Face (grounding)](https://huggingface.co/Kangheng/PR1-Qwen2-VL-2B-Grounding) |
 | <a id="paper-2611-40402"></a>**Visual Evidence Prototype-Guided Policy Optimization for Visual Reasoning**<br><sub>Zhejiang University, Ant Group</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.40402) |
 | <a id="paper-2611-37452"></a>**When Does Temporal Grounding Help Video Reasoning?**<br><sub>University of Trento</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.37452) · [Code](https://github.com/shuyansy/TGR-Reliance) · [Project](https://shuyansy.github.io/TGR-Reliance/) · [Data (EviCe)](https://huggingface.co/datasets/sy1998/EviCe) · [Data (ReliaNeedle)](https://huggingface.co/datasets/sy1998/ReliaNeedle) · [Hugging Face (7B)](https://huggingface.co/sy1998/TGR-Reliance-Qwen2.5-VL-7B) · [Hugging Face (8B)](https://huggingface.co/sy1998/TGR-Reliance-Qwen3-VL-8B) |
+| <a id="paper-2506-07218"></a>**Perception-R1: Advancing Multimodal Reasoning Capabilities of MLLMs via Visual Perception Reward**<br><sub>University of Science and Technology of China, State Key Laboratory of Cognitive Intelligence, iFLYTEK AI Research, Hong Kong University of Science and Technology</sub> | ICLR 2026 | [Paper](https://arxiv.org/abs/2506.07218) · [Code](https://github.com/tongxiao2002/Perception-R1) · [Data](https://huggingface.co/datasets/tongxiao2002/Perception-R1-Dataset) · [Hugging Face](https://huggingface.co/tongxiao2002/Perception-R1-7B) |
 
 ### Thinking with Images
 
@@ -306,6 +308,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2611-32463"></a>**Describe, Don't Ask: Caption-Driven On-Policy Distillation for Fine-Grained Visual Perception**<br><sub>Ant Group, Zhejiang University, Om AI Research, Binjiang Institute of Zhejiang University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.32463) |
 | <a id="paper-2611-34397"></a>**Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists**<br><sub>Shanghai Jiao Tong University, JD.COM, The University of Hong Kong, University of Science and Technology of China, Fudan University, SII, Peking University, The University of Tokyo, Tsinghua University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.34397) · [Code](https://github.com/AmberHeart/Uni-MOPD) · [Project](https://amberheart.github.io/Uni-MOPD/) · [Hugging Face](https://huggingface.co/AmberHeart/Uni-MOPD) |
 | <a id="paper-2612-01875"></a>**Time-Reversal On-Policy Distillation for Video LLMs**<br><sub>Indian Institute of Technology Dhanbad, University of Illinois Urbana-Champaign</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.01875) |
+| <a id="paper-2612-02892"></a>**AdaOPD: Mitigating Language-Style Gap in On-Policy Distillation for Medical VLM Post-Training**<br><sub>Cornell University, Weill Cornell Medicine, Cornell Tech</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.02892) · [Project](https://jornywan.github.io/AdaOPD/) |
 
 ---
 
@@ -334,6 +337,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2611-04873"></a>**Trusting Imagined Futures: Auditing Imagined Rewards for VLA Post-Training**<br><sub>Beijing University of Posts and Telecommunications, ShiFang Technology Inc., Institute of Automation, Chinese Academy of Sciences, Wuhan Electric Power Technical College</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.04873) |
 | <a id="paper-2611-37735"></a>**Reinforcement Learning for VLAs Requires Updating Only a Single Layer**<br><sub>Peking University, Stanford University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.37735) |
 | <a id="paper-2503-22679"></a>**Q-Insight: Understanding Image Quality via Visual Reinforcement Learning**<br><sub>Peking University, ByteDance</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2503.22679) · [Code](https://github.com/bytedance/Q-Insight) · [Hugging Face (score/degradation)](https://huggingface.co/ByteDance/Q-Insight/tree/main/score_degradation) |
+| <a id="paper-2612-02720"></a>**Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving**<br><sub>Waymo, Stanford University, The University of Texas at Austin</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.02720) |
 
 ---
 

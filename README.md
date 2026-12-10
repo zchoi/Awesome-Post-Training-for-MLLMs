@@ -390,6 +390,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2412-04467"></a>**VisionZip: Longer is Better but Not Necessary in Vision Language Models**<br><sub>The Chinese University of Hong Kong, The Hong Kong University of Science and Technology, Harbin Institute of Technology, Shenzhen</sub> | CVPR 2025 | [Paper](https://arxiv.org/abs/2412.04467) · [Code](https://github.com/JIA-Lab-research/VisionZip) |
 | <a id="paper-2410-04417"></a>**SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference**<br><sub>Peking University, Fudan University, University of California Berkeley, Panasonic Holdings Corporation</sub> | ICML 2025 | [Paper](https://arxiv.org/abs/2410.04417) · [Code](https://github.com/Gumpest/SparseVLMs) · [Project](https://leofan90.github.io/SparseVLMs.github.io/) |
 | <a id="paper-2407-02392"></a>**TokenPacker: Efficient Visual Projector for Multimodal LLM**<br><sub>Zhejiang University, Ant Group, Nanjing University of Aeronautics and Astronautics, The Hong Kong Polytechnic University</sub> | IJCV 2025 | [Paper](https://arxiv.org/abs/2407.02392) · [Code](https://github.com/CircleRadon/TokenPacker) |
+| <a id="paper-2605-07019"></a>**LensVLM: Selective Context Expansion for Compressed Visual Representation of Text**<br><sub>Apple, Duke University</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2605.07019) · [Code](https://github.com/apple-aiml-research/ml-lensvlm) |
 
 #### Long-Context Optimization (LCO)
 

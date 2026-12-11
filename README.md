@@ -35,6 +35,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## News
 
+- **2026-12-11** — Added selected preprints **MIRA** (adaptive visual tokens), **IRIS-OPD** (latest-revision review), and **GeoZip** (overlap backfill).
 - **2026-12-09** — Added **BPO** (NeurIPS 2026) as a representative conference backfill, plus selected preprints **Blind RL** (overlap backfill) and **Latent Depth Recursion**.
 - **2026-12-05** — Added the visual-perception-reward **Perception-R1** (ICLR 2026) as a representative conference backfill, plus the **AdaOPD** and **CritiqueWheel** preprints as retrospective backfills.
 - **2026-12-03** — Added representative conference backfills **Perception-R1** (perception policy), **Q-Insight**, and **OpenVLThinker** (NeurIPS 2025), plus **Safety Mirage** (ICLR 2026), and selected preprints **VEP-RL**, **TROD**, **TGR-Reliance**, and **Visual Grounding Safety**. Earlier preprints are retrospective backfills.
@@ -270,6 +271,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2510-18632"></a>**Think with 3D: Geometric Imagination Grounded Spatial Reasoning from Limited Views**<br><sub>Tsinghua University (Shenzhen International Graduate School), Meituan, National University of Singapore, Beihang University, LMMs-Lab</sub> | CVPR 2026 | [Paper](https://arxiv.org/abs/2510.18632) · [Code](https://github.com/zhangquanchen/3DThinker) · [MindCube training data](https://huggingface.co/datasets/jankin123/3DThinker-10K) · [Stage-1 model (MindCube)](https://huggingface.co/jankin123/3DThinker-Mindcube) |
 | <a id="paper-2611-32183"></a>**ThinkMorph-SSL: Scaling Interleaved Multimodal Reasoning with Pretext Tasks**<br><sub>University of Washington, Tsinghua University, Zhejiang University, National University of Singapore, Central South University, Fudan University, The University of Hong Kong, Nanjing University, The Chinese University of Hong Kong, University of Rochester, Stanford University</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2611.32183) · [Code](https://github.com/ThinkMorph/ThinkMorph-SSL) · [Project](https://thinkmorph.github.io/ssl/) · [Pretext Data](https://huggingface.co/datasets/ThinkMorph/Pretext-270K) · [Instruction Data](https://huggingface.co/datasets/ThinkMorph/Instruct-180K) · [Hugging Face](https://huggingface.co/ThinkMorph/ThinkMorph-SSL-Instruct) |
 | <a id="paper-2611-28558"></a>**From Reward Engineering to Data-Centric Reinforcement Learning for Effective Agentic Visual Tool Use**<br><sub>Xi’an Jiaotong University, The Hong Kong University of Science and Technology (Guangzhou), ELLIS Institute Finland, Tampere University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.28558) |
+| <a id="paper-2612-15131"></a>**MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens**<br><sub>National Taiwan University, NVIDIA</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.15131) · [Project](https://kueichun3748.github.io/MIRA-project-page/) |
 
 ### Multimodal Self-Evolving
 
@@ -313,6 +315,8 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2611-34397"></a>**Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists**<br><sub>Shanghai Jiao Tong University, JD.COM, The University of Hong Kong, University of Science and Technology of China, Fudan University, SII, Peking University, The University of Tokyo, Tsinghua University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.34397) · [Code](https://github.com/AmberHeart/Uni-MOPD) · [Project](https://amberheart.github.io/Uni-MOPD/) · [Hugging Face](https://huggingface.co/AmberHeart/Uni-MOPD) |
 | <a id="paper-2612-01875"></a>**Time-Reversal On-Policy Distillation for Video LLMs**<br><sub>Indian Institute of Technology Dhanbad, University of Illinois Urbana-Champaign</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.01875) |
 | <a id="paper-2612-02892"></a>**AdaOPD: Mitigating Language-Style Gap in On-Policy Distillation for Medical VLM Post-Training**<br><sub>Cornell University, Weill Cornell Medicine, Cornell Tech</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.02892) · [Project](https://jornywan.github.io/AdaOPD/) |
+| <a id="paper-2612-06875"></a>**Unifying Expert Distillation for Multimodal Understanding and Generation**<br><sub>The University of Hong Kong, Yuanbao Team (Tencent)</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.06875) · [Code](https://github.com/Lqf-HFNJU/IRIS-OPD) · [Data](https://huggingface.co/datasets/hflqf88888/IRIS-OPD-data) · [Hugging Face](https://huggingface.co/hflqf88888/IRIS-OPD-7B) |
+| <a id="paper-2612-15037"></a>**Latent Geometry Compression for Spatially Intelligent Multimodal LLMs**<br><sub>Samsung AI Cambridge, University of Modena and Reggio Emilia, Queen Mary University of London</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.15037) |
 
 ---
 

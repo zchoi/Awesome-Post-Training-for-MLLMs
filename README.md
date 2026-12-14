@@ -35,6 +35,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## News
 
+- **2026-12-14** — Added **TokenSwap** (NeurIPS 2026) as a representative conference backfill, plus selected preprint backfills **Video-CER** and **DEPO**.
 - **2026-12-11** — Added selected preprints **MIRA** (adaptive visual tokens), **IRIS-OPD** (latest-revision review), and **GeoZip** (overlap backfill).
 - **2026-12-09** — Added **BPO** (NeurIPS 2026) as a representative conference backfill, plus selected preprints **Blind RL** (overlap backfill) and **Latent Depth Recursion**.
 - **2026-12-05** — Added the visual-perception-reward **Perception-R1** (ICLR 2026) as a representative conference backfill, plus the **AdaOPD** and **CritiqueWheel** preprints as retrospective backfills.
@@ -135,6 +136,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2611-37375"></a>**LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model**<br><sub>The Chinese University of Hong Kong, Tsinghua University, The University of Hong Kong, Central South University, Shanghai Jiao Tong University, LIGHTSPEED, Independent Researcher</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.37375) · [Code (inference)](https://github.com/LightDecision/lightdecision-1) · [Project](https://lightdecision.github.io/) · [Hugging Face (4B)](https://huggingface.co/shenjunhao/lightdecision-1-4b) · [Hugging Face (27B)](https://huggingface.co/shenjunhao/lightdecision-1-27b) |
 | <a id="paper-2503-11832"></a>**Safety Mirage: How Spurious Correlations Undermine VLM Safety Fine-Tuning and Can Be Mitigated by Machine Unlearning**<br><sub>Michigan State University, National University of Singapore, Cisco Research</sub> | ICLR 2026 | [Paper](https://arxiv.org/abs/2503.11832) · [Code](https://github.com/OPTML-Group/VLM-Safety-Unlearn) |
 | <a id="paper-2610-05637"></a>**Visual Grounding Safety in Vision-Language Models**<br><sub>University of California, Riverside, Apple</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2610.05637) |
+| <a id="paper-2607-28640"></a>**TokenSwap: Benchmarking and Reducing the Modality Gap in Multimodal LLMs**<br><sub>University of California, Santa Barbara, Google DeepMind</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2607.28640) · [Code (evaluation)](https://github.com/DongXzz/TokenSwap) · [Project](https://dongxzz.github.io/TokenSwap/) · [Data (TokenSwap-Bench)](https://huggingface.co/datasets/dongx1997/TokenSwap-Bench) |
 
 ---
 
@@ -253,6 +255,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2610-03141"></a>**Behavior Pack Optimization for Video MLLM Post-Training**<br><sub>Peking University, Chengdu Minto Tech, The University of Melbourne, Stanford University</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2610.03141) |
 | <a id="paper-2612-06700"></a>**Seeing is Not Necessary: Rethinking the Limitation of Visual Grounding in Multimodal Reinforcement Learning with Verifiable Rewards**<br><sub>Sun Yat-sen University, Shenzhen Loop Area Institute, University of Oxford, Beijing Zhongguancun Academy, Tencent, Harbin Institute of Technology</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.06700) |
 | <a id="paper-2612-11435"></a>**Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs**<br><sub>Technical University of Munich, Munich Center for Machine Learning (MCML), Helmholtz Munich, LTCI, Télécom Paris, Institut Polytechnique de Paris</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.11435) |
+| <a id="paper-2612-16076"></a>**Video-CER: Annotation-Free Grounded Video Understanding via Counterfactual Evidence Rewards**<br><sub>The Chinese University of Hong Kong, The University of Texas at Austin</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.16076) |
 
 ### Thinking with Images
 
@@ -346,6 +349,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2611-37735"></a>**Reinforcement Learning for VLAs Requires Updating Only a Single Layer**<br><sub>Peking University, Stanford University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.37735) |
 | <a id="paper-2503-22679"></a>**Q-Insight: Understanding Image Quality via Visual Reinforcement Learning**<br><sub>Peking University, ByteDance</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2503.22679) · [Code](https://github.com/bytedance/Q-Insight) · [Hugging Face (score/degradation)](https://huggingface.co/ByteDance/Q-Insight/tree/main/score_degradation) |
 | <a id="paper-2612-02720"></a>**Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving**<br><sub>Waymo, Stanford University, The University of Texas at Austin</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.02720) |
+| <a id="paper-2612-15351"></a>**Efficient Real-World RL Post-Training in OOD Environments**<br><sub>University of Michigan, Ann Arbor; Samsung Research America</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.15351) · [Project](https://um-arm-lab.github.io/DEPO/) |
 
 ---
 
@@ -424,6 +428,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2504-07957"></a>**MM-IFEngine: Towards Multimodal Instruction Following**<br><sub>Fudan University, Shanghai Innovation Institute</sub> | ICCV 2025 | [Paper](https://arxiv.org/abs/2504.07957) · [Code](https://github.com/SYuan03/MM-IFEngine) · [Data](https://huggingface.co/datasets/ChrisDing1105/MMIF-23k) · [Project](https://syuan03.github.io/MM-IFEngine/) |
 | <a id="paper-2306-13394"></a>**MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models**<br><sub>Nanjing University, Tencent Youtu Lab, Xiamen University, CASIA</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2306.13394) · [Code](https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/tree/Evaluation) · [Data](https://huggingface.co/datasets/lmms-lab/MME) |
 | <a id="paper-2601-03198"></a>**Empowering Reliable Visual-Centric Instruction Following in MLLMs**<br><sub>The Hong Kong University of Science and Technology, Pennsylvania State University</sub> | ACL Findings 2026 | [Paper](https://arxiv.org/abs/2601.03198) · [Code](https://github.com/KerenWLHe/VC-IFEval) · [Data](https://huggingface.co/datasets/KerenStone/VCIF-10k) |
+| [↗ TokenSwap: Benchmarking and Reducing the Modality Gap in Multimodal LLMs](#paper-2607-28640) | NeurIPS 2026 | — |
 
 **Others:** VQAv2, GQA, OK-VQA, TextVQA, VizWiz, Visual7W, BLINK, MME-RealWorld, M3IT, ShareGPT4Video, VideoMME
 

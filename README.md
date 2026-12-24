@@ -35,31 +35,6 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## News
 
-- **2026-12-24** — Added **AURA** (NeurIPS 2026), **MIRL** (ICML 2026), and **Prepare to Commit** (arXiv). Added model or dataset links for **ShareGPT4V**, **VLM-R1**, **VideoChat-R1**, and **GUI-R1**.
-- **2026-12-22** — Added **From Seeing to Thinking** (ICML 2026) and two preprints on confidence calibration (**TraceConf**) and time budgets for video agents (**VideoTBA**). Updated publication details for five earlier papers.
-- **2026-12-20** — Added a NeurIPS 2026 study on tuning intermediate layers and two preprints on visual tool use (**ThinkMorph-MiHa**) and self-evolving curricula (**GLC**). Updated publication details for six earlier papers.
-- **2026-12-18** — Added three NeurIPS 2026 papers on visual instruction tuning (**MDA**), preference optimization (**VGDPO**), and safety alignment (**SGSA**). Updated publication details for five earlier papers.
-- **2026-12-16** — Added the **R³-OPD** preprint and two papers from NeurIPS 2026, **RECAP** and **V-GIFT**. Updated publication details for **VA-OPD**, **LLaDA-V**, and **LLaVA-UHD**.
-- **2026-12-14** — Added **TokenSwap** (NeurIPS 2026) as a representative conference backfill, plus selected preprint backfills **Video-CER** and **DEPO**.
-- **2026-12-11** — Added selected preprints **MIRA** (adaptive visual tokens), **IRIS-OPD** (latest-revision review), and **GeoZip** (overlap backfill).
-- **2026-12-09** — Added **BPO** (NeurIPS 2026) as a representative conference backfill, plus selected preprints **Blind RL** (overlap backfill) and **Latent Depth Recursion**.
-- **2026-12-05** — Added the visual-perception-reward **Perception-R1** (ICLR 2026) as a representative conference backfill, plus the **AdaOPD** and **CritiqueWheel** preprints as retrospective backfills.
-- **2026-12-03** — Added representative conference backfills **Perception-R1** (perception policy), **Q-Insight**, and **OpenVLThinker** (NeurIPS 2025), plus **Safety Mirage** (ICLR 2026), and selected preprints **VEP-RL**, **TROD**, **TGR-Reliance**, and **Visual Grounding Safety**. Earlier preprints are retrospective backfills.
-- **2026-12-01** — Added representative conference backfills **NoisyRollout** (NeurIPS 2025) and **PIVOT** (ICLR 2026), plus selected preprint backfills **DuoAlign**, **RAVEC**, **Single-Layer VLA**, and **LightDecision-1**. Updated **VideoChat-Flash** to ICLR 2026 and its formal-publication affiliations.
-- **2026-11-29** — Added **ZINA** (CVPR 2026) as a representative conference backfill, and selected preprint backfills **Uni-MOPD**, **MemRU**, **GlanceNav**, **Trusting Imagined Futures**, **HumblePRM**, and **DailySafe**.
-- **2026-11-27** — Added representative conference backfills **URSA** (NeurIPS 2025) and **Hallucination-as-Cue** (CVPR 2026), plus selected preprint backfills **UnifiedReward**, **CaptionOPD**, **MSPO**, **Spatial-Zero**, **AOVO**, and **Piccolo**.
-- **2026-11-25** — Added **ThinkMorph-SSL** (NeurIPS 2026), the **ASTERISM**, **Search-RSI**, and **RoboHarness-RL** preprints, and representative conference backfills **3DThinker** (CVPR 2026), **MIA-DPO**, and **TLDR** (ICLR 2025). Search-RSI is a recent retrospective backfill.
-- **2026-11-23** — Added **VL-RewardBench** (CVPR 2025), **UnifiedReward-Think** (NeurIPS 2025), and **CHiP** (ICLR 2025) as representative conference backfills, plus the **WePM**, **ForeSeek**, and **WeVisForensics** preprints. Resource labels distinguish inference code and gated data.
-- **2026-11-21** — Added **Omni-Reward** and **MISP-DPO** (ICLR 2026), **RLSF-V** (ICML 2026), and the **Gaze-RL** and **AVTR** preprints. These additions are retrospective backfills; Omni-RewardBench links to its shared paper record.
-- **2026-11-20** — Added **IRIS** and **SCPO** (ICML 2026), **Multimodal RewardBench 2** (CVPR 2026), and the **M3OPD-Reasoner**, **LEGO-OPD**, and **Video-as-Experience** preprints. M3OPD-Reasoner was released in the latest search window; the other additions are retrospective backfills.
-- **2026-11-18** — Added **IC-VCO** (ICML 2026) and five curated preprints covering visual credit, omni-modal reasoning, self-teaching, document agents, and hallucination mitigation; verified **VisionReasoner** (ICLR 2026) and its author resources. Older works are retrospective backfills.
-- **2026-11-15** — Added five representative conference papers and the **Reframe** and **Generalized CycleGRPO** preprints; verified the publication records of **Video-OPD** and **VisualPRM400K**, and corrected the **Lingua-SafetyBench** paper link. Conference additions are historical backfills.
-- **2026-11-10** — Added **Perceval**, **MSRL**, **Safe RLHF-V**, **Hide to See**, and **Agent0-VL** as representative conference backfills, plus the **RAFT** preprint; updated **Vision-OPD** to NeurIPS 2026.
-- **2026-11-08** — Added **GO-SSL** (NeurIPS 2026), which uses cross-instance grouping and ordering tasks for self-supervised multimodal reinforcement learning.
-- **2026-11-05** — Added **MIRA** (NeurIPS 2026), which combines deceptive contextual augmentation with reinforcement learning for multimodal reasoning.
-- **2026-11-03** — Added **AffectGPT-RL** (NeurIPS 2026), which uses emotion-wheel rewards for open-vocabulary multimodal emotion recognition.
-- **2026-11-01** — Added **EVAN** (NeurIPS 2026), which uses evidence-ablated negatives to reduce language-prior shortcuts in multimodal reinforcement learning.
-- **2026-10-30** — Added **MMFineReason** and **ROMA**, two papers listed in the NeurIPS 2026 program, covering data-centric reasoning distillation and robust reinforcement fine-tuning.
 - **2026-10-09** — 🎉 We expand our collection with four new papers: **VidGround**, **FusionAgent**, **DepthAgent**, and **Spatial-Interactor**. Thanks to our community contributors!
 - **2026-07-22** — 🎉 Our survey paper and project page are now available!
 - **2026-07-19** — 🎉 We launch our curated list of MLLM post-training methods!

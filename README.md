@@ -35,6 +35,11 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## News
 
+- **2026-12-24** — Added [AURA](#paper-2612-37436) for multi-step photo editing and [MIRL](#paper-2605-01520) for selecting visual descriptions before reasoning.
+- **2026-12-18** — NeurIPS 2026 highlights cover [visual instruction tuning](#paper-2612-26203), [preference optimization](#paper-2612-24442), and [safety alignment](#paper-2611-40302).
+- **2026-11-23** — Added [UnifiedReward-Think](#paper-2505-03318) for training multimodal reward models and [VL-RewardBench](#paper-2411-17451) for evaluating them.
+- **2026-11-10** — [Agent0-VL](#paper-2511-19900) learns to use visual tools, while [Hide to See](#paper-2605-11651) masks reasoning prefixes during distillation.
+- **2026-10-30** — Added [MMFineReason](#paper-2601-21821) on reasoning distillation and [ROMA](#paper-2605-09262) on reasoning with degraded images.
 - **2026-10-09** — 🎉 We expand our collection with four new papers: **VidGround**, **FusionAgent**, **DepthAgent**, and **Spatial-Interactor**. Thanks to our community contributors!
 - **2026-07-22** — 🎉 Our survey paper and project page are now available!
 - **2026-07-19** — 🎉 We launch our curated list of MLLM post-training methods!

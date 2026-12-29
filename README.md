@@ -18,18 +18,18 @@ Watch this repository for updates. Contributions and paper suggestions are welco
 
 ## Introduction
 
-Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception, reasoning, and interaction across digital and physical environments. While multimodal pretraining establishes broad perceptual capabilities, translating them into behaviors aligned with human intent and real-world demands remains challenging. Multimodal Post-Training (MMPoT) addresses this gap by refining pretrained MLLMs toward reliable, task-oriented behavior. This survey reviews MMPoT from a behavior-shaping perspective and organizes existing methods into five families: instruction following, preference calibration, reasoning enhancement, domain adaptation, and scalable training. We further examine benchmarks and evaluation protocols, identify current limitations, and outline future directions toward general and reliable multimodal intelligence.
+Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception, reasoning, and interaction across digital and physical environments. While multimodal pretraining establishes broad perceptual capabilities, translating them into behaviors aligned with human intent and real-world demands remains challenging. Multimodal Post-Training (MMPoT) addresses this gap by refining pretrained MLLMs toward reliable, task-oriented behavior. This survey examines five areas of multimodal post-training. Instruction following and preference calibration define training objectives. Reason enhancement focuses on model capability, domain adaptation on applications, and scalable learning on system-level concerns. We further examine benchmarks and evaluation protocols, identify current limitations, and outline future directions toward general and reliable multimodal intelligence.
 
 ## Contents
 
-| Research area | Browse by topic |
-| :--- | :--- |
-| [Instruction tuning](#multimodal-instruction-tuning) | Multimodal instruction following and visual prompting |
-| [Preference calibration](#multimodal-preference-calibration) | [RLHF](#multimodal-rlhf) · [RLAIF](#multimodal-rlaif) · [Direct preference optimization](#multimodal-direct-preference-optimization) |
-| [Reasoning enhancement](#multimodal-reasoning-enhancement) | [R1-style reasoning](#r1-based-multimodal-reasoning) · [Thinking with images](#thinking-with-images)<br>[Self-evolving](#multimodal-self-evolving) · [Distillation](#multimodal-distillation) |
-| [Domain adaptation](#multimodal-domain-adaptation) | Post-training for specialized multimodal scenarios |
-| [Scalable training](#multimodal-scalable-training) | [LoRA](#lora-based-methods) · [MoE](#moe-based-methods) · [Compute-efficient methods](#compute-efficient-methods)<br>[Visual processing](#efficient-visual-processing-evp) · [Token compression](#token-compression-tc) · [Long context](#long-context-optimization-lco) |
-| [Benchmarks](#multimodal-benchmarks) | [Instruction tuning](#instruction-tuning-benchmarks) · [Alignment](#alignment-learning-benchmarks)<br>[Reasoning](#reasoning-enhancement-benchmarks) · [Domain adaptation](#domain-adaptation-benchmarks) |
+| Research area | Focus | Browse by topic |
+| :--- | :--- | :--- |
+| [Instruction following](#multimodal-instruction-following) | `Objective` | Multimodal instructions and visual prompts |
+| [Preference calibration](#multimodal-preference-calibration) | `Objective` | [RLHF](#multimodal-rlhf) · [RLAIF](#multimodal-rlaif) · [Direct preference optimization](#multimodal-direct-preference-optimization) |
+| [Reason enhancement](#multimodal-reason-enhancement) | `Capability` | [R1-style reasoning](#r1-based-multimodal-reasoning) · [Thinking with images](#thinking-with-images)<br>[Self-evolving](#multimodal-self-evolving) · [Distillation](#multimodal-distillation) |
+| [Domain adaptation](#multimodal-domain-adaptation) | `Application` | Post-training for specialized multimodal scenarios |
+| [Scalable learning](#multimodal-scalable-learning) | `System concern` | [LoRA](#lora-based-methods) · [MoE](#moe-based-methods) · [Compute-efficient methods](#compute-efficient-methods)<br>[Visual processing](#efficient-visual-processing-evp) · [Token compression](#token-compression-tc) · [Long context](#long-context-optimization-lco) |
+| [Benchmarks](#multimodal-benchmarks) | — | [Instruction following](#instruction-following-benchmarks) · [Alignment](#alignment-learning-benchmarks)<br>[Reason enhancement](#reason-enhancement-benchmarks) · [Domain adaptation](#domain-adaptation-benchmarks) |
 
 **Reading the list.** Each paper has one full entry with its affiliation and resources. An **↗** entry links to that record when the paper is relevant to another category; benchmark-specific datasets and code remain alongside the reference. Venue labels distinguish conference papers, workshops, journals, and preprints.
 
@@ -61,7 +61,9 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ---
 
-## Multimodal Instruction Tuning
+<a id="multimodal-instruction-tuning"></a>
+
+## Multimodal Instruction Following
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
@@ -205,9 +207,9 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 [Back to contents](#contents)
 
-<a id="multimodal-reason-enhancement"></a>
+<a id="multimodal-reasoning-enhancement"></a>
 
-## Multimodal Reasoning Enhancement
+## Multimodal Reason Enhancement
 
 ### R1-based Multimodal Reasoning
 
@@ -365,7 +367,9 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 [Back to contents](#contents)
 
-## Multimodal Scalable Training
+<a id="multimodal-scalable-training"></a>
+
+## Multimodal Scalable Learning
 
 ### LoRA-based Methods
 
@@ -426,7 +430,9 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## Multimodal Benchmarks
 
-### Instruction Tuning Benchmarks
+<a id="instruction-tuning-benchmarks"></a>
+
+### Instruction Following Benchmarks
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
@@ -464,7 +470,9 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 **Others:** CHAIR, M-HalDetect, HaELM, MM-SafetyBench, FigStep, JailBreakV-28K, RTVLM
 
-### Reasoning Enhancement Benchmarks
+<a id="reasoning-enhancement-benchmarks"></a>
+
+### Reason Enhancement Benchmarks
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |

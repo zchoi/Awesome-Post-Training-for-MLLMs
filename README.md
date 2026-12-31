@@ -4,13 +4,13 @@
 
 # Awesome Post-Training for MLLMs
 
-A curated reading list accompanying **A Survey on Post-Training of Multimodal Large Language Models**.
+A curated reading list accompanying **A Survey on Post-training of Multimodal Large Language Models**.
 
 [![Paper Preprint](https://img.shields.io/badge/Paper-Preprint-b31b1b.svg?logo=arXiv)](https://zchoi.github.io/MMPoT-Survey/preprint.pdf)
 [![Website](https://img.shields.io/badge/Website-blue.svg?logo=googlechrome&logoColor=white)](https://zchoi.github.io/MMPoT-Survey/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[Browse papers](#contents) · [Benchmarks](#multimodal-benchmarks) · [Project website](https://zchoi.github.io/MMPoT-Survey/) · [Contributors](#contributors) · [Citation](#citation)
+[Browse papers](#contents) · [Survey guide](docs/survey-guide.md) · [Benchmarks](#multimodal-benchmarks) · [Project website](https://zchoi.github.io/MMPoT-Survey/) · [Contributors](#contributors) · [Citation](#citation)
 
 Watch this repository for updates. Contributions and paper suggestions are welcome!
 
@@ -18,22 +18,28 @@ Watch this repository for updates. Contributions and paper suggestions are welco
 
 ## Introduction
 
-Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception, reasoning, and interaction across digital and physical environments. While multimodal pretraining establishes broad perceptual capabilities, translating them into behaviors aligned with human intent and real-world demands remains challenging. Multimodal Post-Training (MMPoT) addresses this gap by refining pretrained MLLMs toward reliable, task-oriented behavior. This survey examines five areas of multimodal post-training. Instruction following and preference calibration define training objectives. Reason enhancement focuses on model capability, domain adaptation on applications, and scalable learning on system-level concerns. We further examine benchmarks and evaluation protocols, identify current limitations, and outline future directions toward general and reliable multimodal intelligence.
+Multimodal post-training (MMPoT) uses demonstrations, preferences or feedback to adapt a pretrained model to a task. Training can update the model itself or a new component such as a visual connector. The five themes below overlap. An agent learning to click a button, for example, must follow the instruction, locate the target and act within a compute budget.
+
+The survey covers methods first made public from **1 March 2023 to 30 June 2026**. This collection continues beyond that window and includes datasets, benchmarks and inference-only baselines for context.
+
+[Scope and search criteria](docs/survey-guide.md#scope-and-search) · [Seven comparison axes](docs/survey-guide.md#seven-comparison-axes) · [Controlled comparisons](docs/survey-guide.md#controlled-comparisons) · [Open questions](docs/survey-guide.md#open-questions)
 
 ## Contents
 
 | Research area | Focus | Browse by topic |
 | :--- | :--- | :--- |
-| [Instruction following](#multimodal-instruction-following) | `Objective` | Multimodal instructions and visual prompts |
-| [Preference calibration](#multimodal-preference-calibration) | `Objective` | [RLHF](#multimodal-rlhf) · [RLAIF](#multimodal-rlaif) · [Direct preference optimization](#multimodal-direct-preference-optimization) |
-| [Reason enhancement](#multimodal-reason-enhancement) | `Capability` | [R1-style reasoning](#r1-based-multimodal-reasoning) · [Thinking with images](#thinking-with-images)<br>[Self-evolving](#multimodal-self-evolving) · [Distillation](#multimodal-distillation) |
-| [Domain adaptation](#multimodal-domain-adaptation) | `Application` | Post-training for specialized multimodal scenarios |
+| [Instruction following](#multimodal-instruction-following) | `Objective` | [Single-image interfaces](#paper-2305-06500) · [Region grounding](#paper-2306-15195) · [Multi-image and video](#paper-2407-07895) |
+| [Preference calibration](#multimodal-preference-calibration) | `Objective` | [RLHF](#multimodal-rlhf) · [RLAIF](#multimodal-rlaif) · [Direct preference optimization](#multimodal-direct-preference-optimization)<br>[User-specific personalization](#user-specific-personalization) |
+| [Reason enhancement](#multimodal-reason-enhancement) | `Capability` | [R1-style reasoning](#r1-based-multimodal-reasoning) · [Thinking with images](#thinking-with-images) · [Spatial reasoning](#spatial-reasoning)<br>[Self-evolving](#multimodal-self-evolving) · [Distillation](#multimodal-distillation) |
+| [Domain adaptation](#multimodal-domain-adaptation) | `Application` | [GUI interaction](#paper-2504-10458) · [Documents](#paper-2403-12895) · [Medical imaging](#paper-2404-18416) · [Driving](#paper-2312-07488) |
 | [Scalable learning](#multimodal-scalable-learning) | `System concern` | [LoRA](#lora-based-methods) · [MoE](#moe-based-methods) · [Compute-efficient methods](#compute-efficient-methods)<br>[Visual processing](#efficient-visual-processing-evp) · [Token compression](#token-compression-tc) · [Long context](#long-context-optimization-lco) |
-| [Benchmarks](#multimodal-benchmarks) | — | [Instruction following](#instruction-following-benchmarks) · [Alignment](#alignment-learning-benchmarks)<br>[Reason enhancement](#reason-enhancement-benchmarks) · [Domain adaptation](#domain-adaptation-benchmarks) |
+| [Benchmarks](#multimodal-benchmarks) | — | [Instruction following](#instruction-following-benchmarks) · [Preference calibration](#preference-calibration-benchmarks)<br>[Reason enhancement](#reason-enhancement-benchmarks) · [Domain adaptation](#domain-adaptation-benchmarks) · [Evaluation reliability](#evaluation-reliability) |
 
-**Reading the list.** Each paper has one full entry with its affiliation and resources. An **↗** entry links to that record when the paper is relevant to another category; benchmark-specific datasets and code remain alongside the reference. Venue labels distinguish conference papers, workshops, journals, and preprints.
+**Reading the list.** Each paper has one full entry under its primary contribution. The **↗** symbol links to that entry from another topic. Benchmark rows also link to the relevant data and evaluation code. Venue labels distinguish conference papers, workshops, journals and preprints.
 
 ## News
+
+- **2026-12-31** — Added a [survey guide](docs/survey-guide.md), sections on [personalization](#user-specific-personalization) and [spatial reasoning](#spatial-reasoning), and [four checks for benchmark reliability](#evaluation-reliability).
 
 - **2026-12-24** — Added [AURA](#paper-2612-37436) for multi-step photo editing and [MIRL](#paper-2605-01520) for selecting visual descriptions before reasoning.
 - **2026-12-18** — NeurIPS 2026 highlights cover [visual instruction tuning](#paper-2612-26203), [preference optimization](#paper-2612-24442), and [safety alignment](#paper-2611-40302).
@@ -47,15 +53,13 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 <details>
 <summary><strong>Research framework and timeline</strong></summary>
 
-<p align="center">
-  <img src="assets/framework-z.png" width="100%" alt="Post-training framework for MLLMs">
-  <span><b>Figure 1. Overview of multimodal behavior shaping for MLLMs post-training.</b> Post-training algorithms can be viewed as behavior-shaping mechanisms that steer pretrained MLLMs toward desired behaviors, while multimodal data and benchmarks provide learning signals and evaluative feedback for iterative refinement.</span>
-</p>
+**What changes during post-training?** Multimodal examples and feedback shape instruction following, preferences and reasoning. The task setting determines which behaviors matter and the available compute limits the design choices.
 
-<p align="center">
-  <img src="assets/timelinev4_01.png" width="100%" alt="timeline">
-  <span><b>Figure 2. A timeline of MLLMs post-training research.</b></span>
-</p>
+<img src="assets/survey/framework.png" width="100%" alt="Multimodal training signals, learning algorithms and evaluation feedback across five research themes">
+
+**When did the methods appear?** The timeline follows first public release dates through June 2026. Solid lines track the two objectives and reasoning capability. Dashed lines track applications and efficiency. Horizontal spacing varies to keep dense periods legible.
+
+<img src="assets/survey/timeline.png" width="100%" alt="Timeline from 2023 to June 2026 covering instruction following, preference calibration, reason enhancement, domain adaptation and scalable learning">
 
 </details>
 
@@ -65,13 +69,31 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## Multimodal Instruction Following
 
+The instruction can change which visual features a model selects and what it must return. [InstructBLIP](#paper-2305-06500) passes the prompt to a query module, [Shikra](#paper-2306-15195) predicts box coordinates, and [MANTIS](#paper-2405-01483) trains the model to refer to multiple images.
+
+<details>
+<summary>Compare projection, prompt-guided queries, region grounding and video</summary>
+
+<p align="center">
+  <img src="assets/survey/instruction-following.png" width="100%" alt="A bench and a swan illustrate four task interfaces and the supervised target for each.">
+</p>
+
+</details>
+
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
 | <a id="paper-2304-08485"></a>**Visual Instruction Tuning**<br><sub>University of Wisconsin–Madison, Microsoft Research, Columbia University</sub> | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2304.08485) · [Code](https://github.com/haotian-liu/LLaVA) · [Project](https://llava-vl.github.io/) |
 | <a id="paper-2304-10592"></a>**MiniGPT-4: Enhancing Vision-Language Understanding with Advanced Large Language Models**<br><sub>King Abdullah University of Science and Technology</sub> | ICLR 2024 | [Paper](https://arxiv.org/pdf/2304.10592) · [Code](https://github.com/Vision-CAIR/MiniGPT-4) · [Project](https://minigpt-4.github.io/) |
 | <a id="paper-2305-06500"></a>**InstructBLIP: Towards General-purpose Vision-Language Models with Instruction Tuning**<br><sub>Salesforce Research, Hong Kong University of Science and Technology, Nanyang Technological University, Singapore</sub> | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2305.06500) · [Code](https://github.com/salesforce/LAVIS/tree/main/projects/instructblip) |
+| <a id="paper-2308-09936"></a>**BLIVA: A Simple Multimodal LLM for Better Handling of Text-Rich Visual Questions**<br><sub>University of California San Diego, Coinbase Global</sub> | AAAI 2024 | [Paper](https://arxiv.org/abs/2308.09936) · [Proceedings](https://ojs.aaai.org/index.php/AAAI/article/download/27999/28014) · [Code](https://github.com/mlpc-ucsd/BLIVA) · [Project](https://gordonhu608.github.io/bliva/) |
+| <a id="paper-2311-17043"></a>**LLaMA-VID: An Image is Worth 2 Tokens in Large Language Models**<br><sub>The Chinese University of Hong Kong, SmartMore</sub> | ECCV 2024 | [Paper](https://arxiv.org/abs/2311.17043) · [Proceedings](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/6290_ECCV_2024_paper.php) · [Code](https://github.com/JIA-Lab-research/LLaMA-VID) · [Project](https://llama-vid.github.io/) |
 | <a id="paper-2304-14178"></a>**mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality**<br><sub>DAMO Academy, Alibaba Group</sub> | arXiv 2023 | [Paper](https://arxiv.org/pdf/2304.14178) · [Code](https://github.com/X-PLUG/mPLUG-Owl) |
 | <a id="paper-2304-15010"></a>**LLaMA-Adapter V2: Parameter-Efficient Visual Instruction Model**<br><sub>Shanghai Artificial Intelligence Laboratory, CUHK MMLab, Rutgers University</sub> | arXiv 2023 | [Paper](https://arxiv.org/pdf/2304.15010) · [Code](https://github.com/OpenGVLab/LLaMA-Adapter) |
+| <a id="paper-2305-04790"></a>**MultiModal-GPT: A Vision and Language Model for Dialogue with Humans**<br><sub>Shanghai AI Laboratory, The University of Hong Kong, Tianjin University</sub> | arXiv 2023 | [Paper](https://arxiv.org/abs/2305.04790) · [Code](https://github.com/open-mmlab/Multimodal-GPT) |
+| <a id="paper-2306-14824"></a>**Kosmos-2: Grounding Multimodal Large Language Models to the World**<br><sub>University of Chinese Academy of Sciences, Microsoft Research</sub> | ICLR 2024 | [Paper](https://arxiv.org/abs/2306.14824) · [Proceedings](https://proceedings.iclr.cc/paper_files/paper/2024/hash/e112a4671e8779aa9f640a0e3f81bd26-Abstract-Conference.html) · [Code](https://github.com/microsoft/unilm/tree/master/kosmos-2) |
+| <a id="paper-2306-15195"></a>**Shikra: Unleashing Multimodal LLM's Referential Dialogue Magic**<br><sub>SenseTime Research, Beihang University, Shanghai Jiao Tong University</sub> | arXiv 2023 | [Paper](https://arxiv.org/abs/2306.15195) · [Code](https://github.com/shikras/shikra) |
+| <a id="paper-2310-07704"></a>**Ferret: Refer and Ground Anything Anywhere at Any Granularity**<br><sub>Columbia University, Apple AI/ML</sub> | ICLR 2024 | [Paper](https://arxiv.org/abs/2310.07704) · [Proceedings](https://proceedings.iclr.cc/paper_files/paper/2024/hash/fd6613131889a4b656206c50a8bd7790-Abstract-Conference.html) · [Code](https://github.com/apple-aiml-research/ml-ferret) |
+| <a id="paper-2307-03601"></a>**GPT4RoI: Instruction Tuning Large Language Model on Region-of-Interest**<br><sub>The University of Hong Kong, Shanghai AI Laboratory, Alibaba Group</sub> | ECCV 2024 Workshop | [Paper](https://arxiv.org/abs/2307.03601) · [Proceedings](https://doi.org/10.1007/978-3-031-91813-1_4) · [Code](https://github.com/jshilong/GPT4RoI) |
 | <a id="paper-2310-03744"></a>**Improved Baselines with Visual Instruction Tuning**<br><sub>University of Wisconsin–Madison, Microsoft Research, Redmond</sub> | CVPR 2024 | [Paper](https://arxiv.org/pdf/2310.03744) · [Code](https://github.com/haotian-liu/LLaVA) · [Project](https://llava-vl.github.io/) |
 | <a id="paper-2308-12966"></a>**Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond**<br><sub>Alibaba Group</sub> | arXiv 2023 | [Paper](https://arxiv.org/pdf/2308.12966) · [Code](https://github.com/QwenLM/Qwen-VL) |
 | <a id="paper-2311-03079"></a>**CogVLM: Visual Expert for Pretrained Language Models**<br><sub>Tsinghua University, Zhipu AI</sub> | NeurIPS 2024 | [Paper](https://arxiv.org/pdf/2311.03079) · [Code](https://github.com/THUDM/CogVLM) |
@@ -82,6 +104,8 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2408-03326"></a>**LLaVA-OneVision: Easy Visual Task Transfer**<br><sub>ByteDance, S-Lab, NTU, CUHK, HKUST</sub> | TMLR 2025 | [Paper](https://arxiv.org/pdf/2408.03326) · [Code](https://github.com/LLaVA-VL/LLaVA-NeXT/blob/main/docs/LLaVA_OneVision.md) · [Project](https://llava-vl.github.io/blog/2024-08-05-llava-onevision/) |
 | <a id="paper-2412-05271"></a>**Expanding Performance Boundaries of Open-Source Multimodal Models with Model, Data, and Test-Time Scaling**<br><sub>Shanghai AI Laboratory, SenseTime Research, Tsinghua University, Nanjing University, Fudan University, The Chinese University of Hong Kong, Shanghai Jiao Tong University</sub> | arXiv 2024 | [Paper](https://arxiv.org/pdf/2412.05271) · [Code](https://github.com/OpenGVLab/InternVL) · [Project](https://internvl.github.io/blog/2024-12-05-InternVL-2.5/) |
 | <a id="paper-2502-13923"></a>**Qwen2.5-VL Technical Report**<br><sub>Alibaba Group</sub> | arXiv 2025 | [Paper](https://arxiv.org/pdf/2502.13923) · [Code](https://github.com/QwenLM/Qwen2.5-VL) |
+| <a id="paper-2306-02858"></a>**Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding**<br><sub>DAMO Academy, Alibaba Group, Hupan Lab</sub> | EMNLP 2023 System Demonstrations | [Paper](https://arxiv.org/abs/2306.02858) · [Proceedings](https://aclanthology.org/2023.emnlp-demo.49/) · [Code](https://github.com/DAMO-NLP-SG/Video-LLaMA) |
+| <a id="paper-2504-10479"></a>**InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models**<br><sub>Shanghai AI Laboratory, SenseTime Research, Tsinghua University, Nanjing University, Fudan University, The Chinese University of Hong Kong, Shanghai Jiao Tong University</sub> | arXiv 2025 | [Paper](https://arxiv.org/abs/2504.10479) · [Code](https://github.com/OpenGVLab/InternVL) · [Project](https://internvl.github.io/blog/2025-04-11-InternVL-3.0/) |
 | <a id="paper-2312-07533"></a>**VILA: On Pre-training for Visual Language Models**<br><sub>NVIDIA, MIT</sub> | CVPR 2024 | [Paper](https://arxiv.org/pdf/2312.07533) · [Code](https://github.com/NVlabs/VILA) |
 | <a id="paper-2312-16886"></a>**MobileVLM : A Fast, Strong and Open Vision Language Assistant for Mobile Devices**<br><sub>Meituan Inc., Zhejiang University, China, Dalian University of Technology, China</sub> | arXiv 2023 | [Paper](https://arxiv.org/pdf/2312.16886) · [Code](https://github.com/Meituan-AutoML/MobileVLM) |
 | <a id="paper-2403-05525"></a>**DeepSeek-VL: Towards Real-World Vision-Language Understanding**<br><sub>DeepSeek-AI</sub> | arXiv 2024 | [Paper](https://arxiv.org/pdf/2403.05525) · [Code](https://github.com/deepseek-ai/DeepSeek-VL) |
@@ -136,6 +160,17 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 <a id="multimodal-alignment-learning"></a>
 
 ## Multimodal Preference Calibration
+
+Who provides the feedback, and how specific is it? Human or AI judges can rank replies. [RLHF-V](#paper-2312-00849) identifies unsupported spans, while [VisualPRM](#paper-2503-10291) evaluates individual reasoning steps. Direct preference optimization can train on ranked pairs without fitting a separate reward model.
+
+<details>
+<summary>Compare reward models, direct preferences and personalized responses</summary>
+
+<p align="center">
+  <img src="assets/survey/preference-calibration.png" width="480" alt="Two descriptions of the same scene illustrate preference learning. The final example tests whether user history supports a personalized answer.">
+</p>
+
+</details>
 
 ### Multimodal RLHF
 
@@ -203,6 +238,21 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2510-16333"></a>**RL makes MLLMs see better than SFT**<br><sub>KAIST, NAVER AI Lab</sub> | ICLR 2026 | [Paper](https://arxiv.org/abs/2510.16333) · [Code](https://github.com/junha1125/PIVOT) · [Project](https://june-page.github.io/pivot/) |
 | <a id="paper-2612-24442"></a>**From Squeezing to Grounding: Visual Guided DPO for Multimodal Hallucination Mitigation**<br><sub>Shandong University, Southern University of Science and Technology</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2612.24442) · [Code](https://github.com/iLearn-Lab/NeurIPS26-VGDPO) · [Hugging Face (LLaVA-7B)](https://huggingface.co/iLearn-Lab/NeurIPS26-VGDPO-LLaVA-1.5-7B) · [Hugging Face (LLaVA-13B)](https://huggingface.co/iLearn-Lab/NeurIPS26-VGDPO-LLaVA-1.5-13B) · [Hugging Face (Muffin-13B)](https://huggingface.co/iLearn-Lab/NeurIPS26-VGDPO-Muffin-13B) |
 
+### User-Specific Personalization
+
+[MyVLM](#paper-2403-14599) and [Yo'LLaVA](#paper-2406-09400) learn to recognize a user’s subjects. [CoViP](#paper-2602-03454) retrieves facts about them, [PersonaVLM](#paper-2604-13074) tracks evolving preferences, and [Omni-Persona](#paper-2605-09996) also rewards withholding an answer when the relevant profile is missing.
+
+On [single-concept CapEval-QAs](https://arxiv.org/pdf/2602.03454#page=7), CoViP scored higher than [RePIC](#paper-2506-18369) on positive queries (77.4% vs. 44.0%) and lower on negative queries (94.8% vs. 97.1%) with the same Qwen3-VL-8B backbone. Report both to distinguish recall from distractor rejection.
+
+| Paper / affiliation | Venue | Resources |
+| :--- | :--- | :--- |
+| <a id="paper-2403-14599"></a>**MyVLM: Personalizing VLMs for User-Specific Queries**<br><sub>Snap Inc., Tel Aviv University</sub> | ECCV 2024 | [Paper](https://arxiv.org/abs/2403.14599) · [Proceedings](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/2028_ECCV_2024_paper.php) · [Code](https://github.com/snap-research/MyVLM) · [Project](https://snap-research.github.io/MyVLM/) |
+| <a id="paper-2406-09400"></a>**Yo'LLaVA: Your Personalized Language and Vision Assistant**<br><sub>University of Wisconsin–Madison</sub> | NeurIPS 2024 | [Paper](https://arxiv.org/abs/2406.09400) · [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2024/hash/48088756ec0ce6ba362bddc7ebeb3915-Abstract-Conference.html) · [Code](https://github.com/WisconsinAIVision/YoLLaVA) · [Project](https://thaoshibe.github.io/YoLLaVA/) · [Data](https://huggingface.co/datasets/thaoshibe/YoLLaVA) |
+| <a id="paper-2506-18369"></a>**RePIC: Reinforced Post-Training for Personalizing Multi-Modal Language Models**<br><sub>Seoul National University, NVIDIA</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2506.18369) · [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/28f734334f9f325b515933e70b6b412c-Abstract-Conference.html) · [Code](https://github.com/oyt9306/RePIC) |
+| <a id="paper-2602-03454"></a>**Contextualized Visual Personalization in Vision-Language Models**<br><sub>Seoul National University, Upstage AI, Samsung Electronics, DGIST</sub> | ICML 2026 | [Paper](https://arxiv.org/abs/2602.03454) · [Proceedings](https://proceedings.mlr.press/v306/oh26c.html) · [Code](https://github.com/oyt9306/CoViP) · [Project](https://oyt9306.github.io/covip.github.io/) |
+| <a id="paper-2604-13074"></a>**PersonaVLM: Long-Term Personalized Multimodal LLMs**<br><sub>Nanjing University, ByteDance</sub> | CVPR 2026 | [Paper](https://arxiv.org/abs/2604.13074) · [Code](https://github.com/MiG-NJU/PersonaVLM) · [Project](https://personavlm.github.io/) · [Model](https://huggingface.co/ClareNie/PersonaVLM) |
+| <a id="paper-2605-09996"></a>**Omni-Persona: Systematic Benchmarking and Improving Omnimodal Personalization**<br><sub>Seoul National University, University of Seoul</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2605.09996) · [Code](https://github.com/oyt9306/Omni-Persona) · [Model](https://huggingface.co/Yeongtak/Qwen2.5-Omni-3B-Omni-Persona-RLVR) |
+
 ---
 
 [Back to contents](#contents)
@@ -211,7 +261,20 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## Multimodal Reason Enhancement
 
+A correct final answer can hide an error in the visual evidence. Compare what the model can inspect, which steps receive feedback and how many samples, tool calls or teacher queries each method uses.
+
+<details>
+<summary>Compare four ways to train multimodal reasoning</summary>
+
+<p align="center">
+  <img src="assets/survey/reason-enhancement.png" width="100%" alt="Verifiable rewards, active image inspection, self-evolution and teacher feedback on student-generated prefixes.">
+</p>
+
+</details>
+
 ### R1-based Multimodal Reasoning
+
+[Vision-R1](#paper-2503-06749) starts with supervised reasoning examples. [VisualThinker-R1-Zero](#paper-2503-05132) starts directly with reinforcement learning. For group-relative updates, a group of equally rewarded answers gives no signal for ranking those answers.
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
@@ -263,6 +326,8 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ### Thinking with Images
 
+[GRIT](#paper-2505-15879) interleaves bounding boxes with reasoning. [DeepEyes](#paper-2505-14362) lets the model crop and zoom to inspect details. A valid box format alone cannot establish that the model located the right object.
+
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
 | <a id="paper-2505-15879"></a>**GRIT: Teaching MLLMs to Think with Images**<br><sub>University of California, Santa Cruz (UCSC)</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2505.15879) · [Code](https://github.com/eric-ai-lab/GRIT) · [Project](https://grounded-reasoning.github.io/) |
@@ -286,7 +351,34 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2612-37436"></a>**AURA: An Autonomous Retouching Agent with Photographic Visual Thinking**<br><sub>The Hong Kong Polytechnic University, OPPO Research Institute</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2612.37436) · [Code (tool server)](https://github.com/PolyU-VCLab/AURA/tree/main/tool_server) · [Project](https://github.com/PolyU-VCLab/AURA) · [Training data](https://huggingface.co/datasets/VCLab-PolyU/AURA-5K) |
 | <a id="paper-2612-44588"></a>**Easy to Call, Hard to Use Effectively: Learning How and When to Use Visual Tools in Small MLLM Agents**<br><sub>KAIST, NVIDIA</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.44588) · [Project](https://ptkjw1997.github.io/ANPO-page/) |
 
+### Spatial Reasoning
+
+A model can answer “left” correctly while pointing at the wrong chair. The supervision determines which errors a training signal can detect.
+
+- **Answer checks** score relative depth, direction or location from a stated viewpoint. [MSR3D](#paper-2409-02389) and [SpaceR](#paper-2504-01805) test how the answer changes with the observer.
+- **2D grounding** checks locations in the image. [Shikra](#paper-2306-15195) learns coordinate tokens, [Point-RFT](#paper-2505-19702) uses point traces, and [VLM-R1](#paper-2504-07615) rewards box overlap.
+- **3D and multi-view supervision** can check depth, object size or consistency across frames. [SPAR](#paper-2503-22976) includes depth and size targets. [3D-RFT](#paper-2603-04976) rewards frame selection and 3D box overlap.
+
+| Paper / affiliation | Venue | Resources |
+| :--- | :--- | :--- |
+| [↗ Shikra: Unleashing Multimodal LLM's Referential Dialogue Magic](#paper-2306-15195) | arXiv 2023 | — |
+| [↗ VLM-R1: A Stable and Generalizable R1-style Large Vision-Language Model](#paper-2504-07615) | arXiv 2025 | — |
+| [↗ VisionReasoner: Unified Reasoning-Integrated Visual Perception via Reinforcement Learning](#paper-2505-12081) | ICLR 2026 | — |
+| [↗ Point-RFT: Improving Multimodal Reasoning with Visually Grounded Reinforcement Finetuning](#paper-2505-19702) | NeurIPS 2025 | — |
+| [↗ R1-Zero's "Aha Moment" in Visual Reasoning on a 2B Non-SFT Model](#paper-2503-05132) | arXiv 2025 | — |
+| [↗ GRIT: Teaching MLLMs to Think with Images](#paper-2505-15879) | NeurIPS 2025 | — |
+| <a id="paper-2409-02389"></a>**Multi-modal Situated Reasoning in 3D Scenes**<br><sub>Beijing Institute for General Artificial Intelligence, Peking University</sub> | NeurIPS 2024 | [Paper](https://arxiv.org/abs/2409.02389) · [Code](https://github.com/MSR3D/MSR3D) · [Project](https://msr3d.github.io/) |
+| <a id="paper-2410-03878"></a>**SPARTUN3D: Situated Spatial Understanding of 3D World in Large Language Models**<br><sub>Michigan State University, Virginia Tech, University of Illinois Urbana-Champaign, UC Davis</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2410.03878) · [Code](https://github.com/zhangyuejoslin/Spartun3D) |
+| <a id="paper-2504-01805"></a>**SpaceR: Reinforcing MLLMs in Video Spatial Reasoning**<br><sub>Peking University, Nanyang Technological University, WeChat AI, Tencent</sub> | arXiv 2025 | [Paper](https://arxiv.org/abs/2504.01805) · [Code](https://github.com/OuyangKun10/SpaceR) |
+| <a id="paper-2505-23747"></a>**Spatial-MLLM: Boosting MLLM Capabilities in Visual-based Spatial Intelligence**<br><sub>Tsinghua University</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2505.23747) · [Code](https://github.com/THU-SI/Spatial-MLLM) · [Project](https://diankun-wu.github.io/Spatial-MLLM/) |
+| <a id="paper-2503-22976"></a>**From Flatland to Space: Teaching Vision-Language Models to Perceive and Reason in 3D**<br><sub>Fudan University, Huawei Noah’s Ark Lab</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2503.22976) · [Code](https://github.com/LogosIntelligenceLab/SPAR) · [Project](https://logosintelligencelab.github.io/SPAR/) |
+| <a id="paper-2505-24625"></a>**Learning from Videos for 3D World: Enhancing MLLMs with 3D Vision Geometry Priors**<br><sub>The Chinese University of Hong Kong</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2505.24625) · [Code](https://github.com/LaVi-Lab/VG-LLM) · [Project](https://lavi-lab.github.io/VG-LLM/) |
+| <a id="paper-2507-23478"></a>**3D-R1: Enhancing Reasoning in 3D VLMs for Unified Scene Understanding**<br><sub>Shanghai University of Engineering Science, Peking University</sub> | arXiv 2025 | [Paper](https://arxiv.org/abs/2507.23478) · [Code](https://github.com/AIGeeksGroup/3D-R1) · [Data](https://huggingface.co/datasets/AIGeeksGroup/Scene-30K) · [Model](https://huggingface.co/AIGeeksGroup/3D-R1) |
+| <a id="paper-2603-04976"></a>**3D-RFT: Reinforcement Fine-Tuning for Video-based 3D Scene Understanding**<br><sub>Beijing Institute for General Artificial Intelligence, Peking University</sub> | ICML 2026 | [Paper](https://arxiv.org/abs/2603.04976) · [Code](https://github.com/3D-RFT/3D-RFT) · [Project](https://3d-rft.github.io/) |
+
 ### Multimodal Self-Evolving
+
+Models can generate new tasks, critique responses or revise their own training data. If most sampled answers share a visual error, majority voting can reinforce it. Check the consensus against independent evidence when available.
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
@@ -307,6 +399,8 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2612-29446"></a>**What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models**<br><sub>Mohamed bin Zayed University of Artificial Intelligence, Linköping University, Aalto University</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.29446) · [Code](https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum) · [Project](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/) · [Hugging Face (Solver adapters)](https://huggingface.co/Ritesh-hf/Grounded-Self-Evolving-Curriculum) |
 
 ### Multimodal Distillation
+
+Offline distillation uses stored teacher outputs. On-policy distillation queries a teacher on the student’s own partial answers. [Video-OPD](#paper-2602-02994) focuses on temporal reasoning, while [Vision-OPD](#paper-2605-18740) uses crops to teach fine visual details.
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
@@ -342,6 +436,21 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## Multimodal Domain Adaptation
 
+Domain adaptation changes what counts as evidence and how the model must respond. [GUI-R1](#paper-2504-10458) maps screenshots to actions, [DocOwl 1.5](#paper-2403-12895) learns document structure, and [Med-Gemini](#paper-2404-18416) combines clinical records with medical images.
+
+<details>
+<summary>Compare the evidence and output in four application settings</summary>
+
+<p align="center">
+  <img src="assets/survey/domain-adaptation.png" width="650" alt="From a screenshot to a click, a document to a field, an X-ray to an answer and a road scene to waypoints.">
+</p>
+
+</details>
+
+**Autonomous driving.** [LMDrive](#paper-2312-07488) follows instructions in closed-loop driving. [DriveVLM](#paper-2402-12289) links scene analysis to motion planning. [Drive-R1](#paper-2506-18234) uses trajectory and meta-action rewards to align reasoning with the plan.
+
+[AdaMLLM](#paper-2411-19930) uses image–caption pairs to synthesize instructions for biomedicine, food and remote sensing. [BIOSCAN-5M](#paper-2406-12723) provides domain data for biodiversity research, linking images, DNA barcodes and taxonomy.
+
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
 | <a id="paper-2605-23281"></a>**DepthAgent: Towards Better Universal Depth Estimation via Sample-wise Expert Selection**<br><sub>Michigan State University, University of North Carolina at Chapel Hill</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2605.23281) |
@@ -352,6 +461,9 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2403-11703"></a>**LLaVA-UHD: an LMM Perceiving any Aspect Ratio and High-Resolution Images**<br><sub>Tsinghua University, National University of Singapore, University of Chinese Academy of Sciences</sub> | ECCV 2024 | [Paper](https://arxiv.org/pdf/2403.11703) · [Proceedings](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/11080.pdf) · [Code (v1)](https://github.com/thunlp/LLaVA-UHD/tree/LLaVA-UHD-v1) · [Series repository](https://github.com/thunlp/LLaVA-UHD) · [Hugging Face](https://huggingface.co/guozonghao96/llava-uhd-144-13b) |
 | <a id="paper-2404-18416"></a>**Capabilities of Gemini Models in Medicine**<br><sub>Google Research, Google DeepMind, Verily Life Sciences, Apollo Radiology International, Northwestern Medicine, EyePACS, DeepHealth/RadNet</sub> | arXiv 2024 | [Paper](https://arxiv.org/abs/2404.18416) |
 | <a id="paper-2411-19930"></a>**On Domain-Specific Post-Training for Multimodal Large Language Models**<br><sub>BIGAI, Beihang University, Tsinghua University, Beijing Institute of Technology, Renmin University of China</sub> | EMNLP 2025 Findings | [Paper](https://arxiv.org/abs/2411.19930) · [Code](https://github.com/thunlp/AdaMLLM) · [Project](https://adamllm.github.io/) |
+| <a id="paper-2312-07488"></a>**LMDrive: Closed-Loop End-to-End Driving with Large Language Models**<br><sub>The Chinese University of Hong Kong, SenseTime Research, Shanghai AI Laboratory, University of Toronto, CPII under InnoHK</sub> | CVPR 2024 | [Paper](https://arxiv.org/abs/2312.07488) · [Proceedings](https://doi.org/10.1109/CVPR52733.2024.01432) · [Code](https://github.com/opendilab/LMDrive) |
+| <a id="paper-2402-12289"></a>**DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models**<br><sub>Tsinghua University, Li Auto</sub> | CoRL 2024 | [Paper](https://arxiv.org/abs/2402.12289) · [Proceedings](https://proceedings.mlr.press/v270/tian25c.html) · [Project](https://tsinghua-mars-lab.github.io/DriveVLM/) |
+| <a id="paper-2506-18234"></a>**Drive-R1: Bridging Reasoning and Planning in VLMs for Autonomous Driving with Reinforcement Learning**<br><sub>University of Science and Technology of China, Yinwang Intelligent Technology, Huawei Noah’s Ark Lab</sub> | AAAI 2026 | [Paper](https://arxiv.org/abs/2506.18234) · [Proceedings](https://ojs.aaai.org/index.php/AAAI/article/view/37602) |
 | <a id="paper-2605-06126"></a>**AffectGPT-RL: Revealing Roles of Reinforcement Learning in Open-Vocabulary Emotion Recognition**<br><sub>Tongji University, The Chinese University of Hong Kong, Tianjin University, Inner Mongolia University, Tsinghua University, University of Oulu, Zhejiang University, Shenzhen Technology University</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2605.06126) · [Code](https://github.com/zeroQiaoba/AffectGPT/tree/master/AffectGPT-RL) |
 | <a id="paper-2611-04368"></a>**RAFT: Reasoning-Aligned Fine-Tuning Improves Robustness of VLA Post-Training**<br><sub>Princeton University, Microsoft Research</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.04368) · [Code](https://github.com/princeton-prism/RAFT) |
 | <a id="paper-2508-05748"></a>**WebWatcher: Breaking New Frontiers of Vision-Language Deep Research Agent**<br><sub>The Hong Kong University of Science and Technology, Tongyi Lab, Alibaba Group, University of North Carolina at Chapel Hill</sub> | ICLR 2026 | [Paper](https://arxiv.org/abs/2508.05748) · [Code](https://github.com/Alibaba-NLP/DeepResearch/tree/main/WebAgent/WebWatcher) |
@@ -367,6 +479,7 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2612-15351"></a>**Efficient Real-World RL Post-Training in OOD Environments**<br><sub>University of Michigan, Ann Arbor; Samsung Research America</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.15351) · [Project](https://um-arm-lab.github.io/DEPO/) |
 | <a id="paper-2612-41437"></a>**RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents**<br><sub>Tsinghua University, Striding AI, Infinigence-AI</sub> | arXiv 2026 | [Paper](https://arxiv.org/abs/2612.41437) · [Code (training)](https://github.com/RLinf/RLinf/tree/reproduce/rua-r1) · [Code (environments and evaluation)](https://github.com/RLinf/RPent/tree/reproduce/rua-r1) · [Project](https://rua-r1.github.io/) · [Hugging Face](https://huggingface.co/RLinf/RUA-R1) |
 | <a id="paper-2606-02031"></a>**OpenWebRL: Demystifying Online Multi-turn Reinforcement Learning for Visual Web Agents**<br><sub>University of Illinois Urbana-Champaign, Microsoft Research</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2606.02031) · [Code](https://github.com/OpenWebRL/OpenWebRL) · [Project](https://openwebrl.github.io/) · [SFT data](https://huggingface.co/datasets/OpenWebRL/OpenWebRL-SFT-Trajectories) · [RL tasks](https://huggingface.co/datasets/OpenWebRL/OpenWebRL-RL-Tasks) · [Hugging Face](https://huggingface.co/OpenWebRL) |
+| <a id="paper-2406-12723"></a>**BIOSCAN-5M: A Multimodal Dataset for Insect Biodiversity**<br><sub>Centre for Biodiversity Genomics, University of Guelph, University of Waterloo, Simon Fraser University, Vector Institute, Alberta Machine Intelligence Institute (Amii), Aalborg University and Pioneer Centre for AI</sub> | NeurIPS 2024 | [Paper](https://arxiv.org/pdf/2406.12723) · [Code and data](https://github.com/bioscan-ml/BIOSCAN-5M) |
 
 ---
 
@@ -376,7 +489,20 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ## Multimodal Scalable Learning
 
+**Parameter efficiency** concerns which weights a model updates or activates. **Compute efficiency** concerns how many visual tokens it processes and how it distributes long sequences across devices.
+
+<details>
+<summary>Compare parameter and compute efficiency</summary>
+
+<p align="center">
+  <img src="assets/survey/scalable-learning.png" width="100%" alt="Low-rank adaptation, sparse experts, visual processing, token compression and long-context optimization.">
+</p>
+
+</details>
+
 ### LoRA-based Methods
+
+[LLaVA-MoLE](https://arxiv.org/pdf/2401.16160#page=6) routes each token to one of three LoRA experts. With the same mix of general, document and biomedical instructions and the same active parameter budget per token, replacing a shared adapter with routed experts raised Tiny LVLM-eHub from 297.1 to 307.3 and ChartQA from 37.60 to 42.36 (Table 2, rows 8 and 13).
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
@@ -387,9 +513,11 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ### MoE-based Methods
 
+[MoE-LLaVA](#paper-2401-15947) initializes experts from a dense model during tuning. [MoExtend](#paper-2408-03511) trains new experts while freezing existing ones. The [Qwen3-VL](#paper-2511-21631) MoE variants already use sparse routing during pretraining.
+
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
-| <a id="paper-2401-15947"></a>**MoE-LLaVA: Mixture of Experts for Large Vision-Language Models**<br><sub>Peking University</sub> | TMM 2025 | [Paper](https://arxiv.org/abs/2401.15947) · [Code](https://github.com/PKU-YuanGroup/MoE-LLaVA) |
+| <a id="paper-2401-15947"></a>**MoE-LLaVA: Mixture of Experts for Large Vision-Language Models**<br><sub>Peking University, Sun Yat-sen University, University of Rochester, National University of Singapore, Peng Cheng Laboratory</sub> | TMM 2026 | [Paper](https://arxiv.org/abs/2401.15947) · [Journal](https://doi.org/10.1109/TMM.2026.3654458) · [Code](https://github.com/PKU-YuanGroup/MoE-LLaVA) |
 | <a id="paper-2408-03511"></a>**MoExtend: Tuning New Experts for Modality and Task Extension**<br><sub>Sun Yat-sen University, Harvard University, Singapore Management University</sub> | ACL SRW 2024 | [Paper](https://arxiv.org/abs/2408.03511) · [Code](https://github.com/zhongshsh/MoExtend) |
 | <a id="paper-2412-10302"></a>**DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding**<br><sub>DeepSeek-AI</sub> | arXiv 2024 | [Paper](https://arxiv.org/abs/2412.10302) · [Code](https://github.com/deepseek-ai/DeepSeek-VL2) |
 | <a id="paper-2509-17765"></a>**Qwen3-Omni Technical Report**<br><sub>Qwen Team, Alibaba Cloud</sub> | arXiv 2025 | [Paper](https://arxiv.org/abs/2509.17765) · [Code](https://github.com/QwenLM/Qwen3-Omni) |
@@ -401,30 +529,41 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 #### Efficient Visual Processing (EVP)
 
+[LLaVA-UHD](#paper-2403-11703) slices high-resolution images to preserve layout. [AdaLLaVA](#paper-2503-10905) learns to adjust computation to each input and its latency budget.
+
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
 | [↗ LLaVA-UHD: an LMM Perceiving any Aspect Ratio and High-Resolution Images](#paper-2403-11703) | ECCV 2024 | — |
 | <a id="paper-2503-10905"></a>**Learning to Inference Adaptively for Multimodal Large Language Models**<br><sub>University of Wisconsin-Madison, Purdue University, The University of Hong Kong</sub> | ICCV 2025 | [Paper](https://arxiv.org/abs/2503.10905) · [Code](https://github.com/zhuoyan-xu/AdaLLaVA) · [Project](https://zhuoyan-xu.github.io/ada-llava/) |
-| <a id="paper-internvl2-better-than-the-best-expanding-performance-boundaries-of-open-source-multimodal-models-with-the-progressive-scaling-strategy"></a>**InternVL2: Better than the Best-Expanding Performance Boundaries of Open-Source Multimodal Models with the Progressive Scaling Strategy**<br><sub>OpenGVLab, Shanghai AI Laboratory</sub> | arXiv 2024 | [Paper](https://internvl.github.io/blog/2024-07-02-InternVL-2.0/) · [Code](https://github.com/OpenGVLab/InternVL) · [Project](https://internvl.github.io/blog/2024-07-02-InternVL-2.0/) |
+| <a id="paper-internvl2-better-than-the-best-expanding-performance-boundaries-of-open-source-multimodal-models-with-the-progressive-scaling-strategy"></a>**InternVL2: Better than the Best-Expanding Performance Boundaries of Open-Source Multimodal Models with the Progressive Scaling Strategy**<br><sub>OpenGVLab, Shanghai AI Laboratory</sub> | Technical blog 2024 | [Blog](https://internvl.github.io/blog/2024-07-02-InternVL-2.0/) · [Code](https://github.com/OpenGVLab/InternVL) · [Project](https://internvl.github.io/blog/2024-07-02-InternVL-2.0/) |
 | <a id="paper-2310-05126"></a>**UReader: Universal OCR-free Visually-situated Language Understanding with Multimodal Large Language Model**<br><sub>Alibaba Group</sub> | EMNLP 2023 | [Paper](https://arxiv.org/abs/2310.05126) · [Code](https://github.com/LukeForeverYoung/UReader) |
 | [↗ Monkey: Image Resolution and Text Label Are Important Things for Large Multi-modal Models](#paper-2311-06607) | CVPR 2024 | — |
 
 #### Token Compression (TC)
+
+[TokenPacker](https://arxiv.org/pdf/2407.02392#page=8) learns a visual projector during training. At 64 visual tokens, TokenPacker and LDP-v2 both generated 27.1 tokens/s on one A100. Their six-benchmark averages were 61.9 and 60.6, respectively (Table 3). [FastV](#paper-2403-06764) and [SparseVLM](#paper-2410-04417) prune tokens at inference without retraining.
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
 | <a id="paper-2403-06764"></a>**An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models**<br><sub>National Key Laboratory for Multimedia Information Processing, Peking University, Alibaba Group</sub> | ECCV 2024 | [Paper](https://arxiv.org/pdf/2403.06764) · [Code](https://github.com/pkunlp-icler/FastV) |
 | <a id="paper-2412-04467"></a>**VisionZip: Longer is Better but Not Necessary in Vision Language Models**<br><sub>The Chinese University of Hong Kong, The Hong Kong University of Science and Technology, Harbin Institute of Technology, Shenzhen</sub> | CVPR 2025 | [Paper](https://arxiv.org/abs/2412.04467) · [Code](https://github.com/JIA-Lab-research/VisionZip) |
 | <a id="paper-2410-04417"></a>**SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference**<br><sub>Peking University, Fudan University, University of California Berkeley, Panasonic Holdings Corporation</sub> | ICML 2025 | [Paper](https://arxiv.org/abs/2410.04417) · [Code](https://github.com/Gumpest/SparseVLMs) · [Project](https://leofan90.github.io/SparseVLMs.github.io/) |
+| <a id="paper-2312-06742"></a>**Honeybee: Locality-enhanced Projector for Multimodal LLM**<br><sub>Kakao Brain</sub> | CVPR 2024 | [Paper](https://arxiv.org/abs/2312.06742) · [Code](https://github.com/khanrc/honeybee) |
+| <a id="paper-2402-03766"></a>**MobileVLM V2: Faster and Stronger Baseline for Vision Language Model**<br><sub>Meituan Inc., Zhejiang University, Dalian University of Technology</sub> | arXiv 2024 | [Paper](https://arxiv.org/abs/2402.03766) · [Code](https://github.com/Meituan-AutoML/MobileVLM) |
+| <a id="paper-2405-17430"></a>**Matryoshka Multimodal Models**<br><sub>University of Wisconsin-Madison, Microsoft Research</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2405.17430) · [Code](https://github.com/mu-cai/matryoshka-mm) · [Project](https://matryoshka-mm.github.io/) |
+| <a id="paper-2406-12275"></a>**VoCo-LLaMA: Towards Vision Compression with Large Language Models**<br><sub>Tsinghua University, Tencent PCG, University of California, Santa Cruz</sub> | CVPR 2025 | [Paper](https://arxiv.org/abs/2406.12275) · [Code](https://github.com/Yxxxb/VoCo-LLaMA) · [Project](https://yxxxb.github.io/VoCo-LLaMA-page/) |
+| <a id="paper-2412-00876"></a>**Dynamic-LLaVA: Efficient Multimodal Large Language Models via Dynamic Vision-language Context Sparsification**<br><sub>East China Normal University, Xiamen University, Xiaohongshu, Nanjing University</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2412.00876) · [Proceedings](https://proceedings.iclr.cc/paper_files/paper/2025/hash/aeafb73dfed3007ec5299be1604d6f99-Abstract-Conference.html) · [Code](https://github.com/Osilly/dynamic_llava) |
 | <a id="paper-2407-02392"></a>**TokenPacker: Efficient Visual Projector for Multimodal LLM**<br><sub>Zhejiang University, Ant Group, Nanjing University of Aeronautics and Astronautics, The Hong Kong Polytechnic University</sub> | IJCV 2025 | [Paper](https://arxiv.org/abs/2407.02392) · [Code](https://github.com/CircleRadon/TokenPacker) |
 | <a id="paper-2605-07019"></a>**LensVLM: Selective Context Expansion for Compressed Visual Representation of Text**<br><sub>Apple, Duke University</sub> | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2605.07019) · [Code](https://github.com/apple-aiml-research/ml-lensvlm) |
 
 #### Long-Context Optimization (LCO)
 
+[LongVU](#paper-2410-17434) shortens videos by removing redundant frames and visual tokens. Aggressive compression can hide brief events. [LongVILA](#paper-2408-10188) distributes the retained sequence across GPUs to reduce memory per device at the cost of communication.
+
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
-| <a id="paper-2406-12723"></a>**BIOSCAN-5M: A Multimodal Dataset for Insect Biodiversity**<br><sub>Centre for Biodiversity Genomics, University of Guelph, University of Waterloo, Simon Fraser University, Vector Institute, Institute (Amii), Aalborg University and Pioneer Centre for AI</sub> | NeurIPS 2024 | [Paper](https://arxiv.org/pdf/2406.12723) · [Code](https://github.com/Vision-CAIR/LongVU) · [Project](https://long-vu.github.io/) |
-| <a id="paper-2408-10188"></a>**LongVILA: Scaling Long-Context Visual Language Models for Long Videos**<br><sub>NVIDIA, MIT</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2408.10188) · [Code](https://github.com/NVlabs/VILA/tree/main/longvila) |
+| <a id="paper-2410-17434"></a>**LongVU: Spatiotemporal Adaptive Compression for Long Video-Language Understanding**<br><sub>Meta AI, King Abdullah University of Science and Technology, Korea University</sub> | ICML 2025 | [Paper](https://arxiv.org/abs/2410.17434) · [Proceedings](https://proceedings.mlr.press/v267/shen25j.html) · [Code](https://github.com/Vision-CAIR/LongVU) · [Project](https://long-vu.github.io/) |
+| <a id="paper-2408-10188"></a>**LongVILA: Scaling Long-Context Visual Language Models for Long Videos**<br><sub>NVIDIA, MIT, University of California, Berkeley, University of Texas at Austin</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2408.10188) · [Code](https://github.com/NVlabs/VILA/tree/main/longvila) |
 | <a id="paper-2406-16852"></a>**Long Context Transfer from Language to Vision**<br><sub>LMMs-Lab, S-Lab, Nanyang Technological University, Singapore University of Technology and Design</sub> | TMLR 2025 | [Paper](https://arxiv.org/abs/2406.16852) · [Code](https://github.com/EvolvingLMMs-Lab/LongVA) |
 | <a id="paper-2403-18406"></a>**An Image Grid Can Be Worth a Video: Zero-shot Video Question Answering Using a VLM**<br><sub>Seoul National University</sub> | IEEE Access 2024 | [Paper](https://arxiv.org/abs/2403.18406) · [Code](https://github.com/imagegridworth/IG-VLM) |
 | <a id="paper-2501-00574"></a>**VideoChat-Flash: Hierarchical Compression for Long-Context Video Modeling**<br><sub>Shanghai AI Laboratory, Nanjing University, Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</sub> | ICLR 2026 | [Paper](https://arxiv.org/abs/2501.00574) · [Code](https://github.com/OpenGVLab/VideoChat-Flash) |
@@ -433,11 +572,26 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 [Back to contents](#contents)
 
+
 ## Multimodal Benchmarks
+
+The survey groups resources by use. `T` marks policy training, `R` reward model or verifier training, and `E` evaluation. When a dataset serves several roles, reserve separate examples for evaluation.
+
+<details>
+<summary>View example tasks and scoring methods</summary>
+
+<p align="center">
+  <img src="assets/survey/benchmarks.png" width="100%" alt="Examples of visual transcription, preference ranking, diagram reasoning and GUI actions with reference and judge-based evaluation.">
+</p>
+
+</details>
 
 <a id="instruction-tuning-benchmarks"></a>
 
 ### Instruction Following Benchmarks
+
+- `T` LLaVA-Instruct-150K, ShareGPT4V, MM-IFInstruct and VC-IFInstruct provide supervision for visual dialogue and instruction following.
+- `E` SEED-Bench, MM-Vet, MMBench and MME cover general capabilities. [MMIU](#paper-2408-02718) tests multi-image understanding with 11,698 questions across 52 tasks and seven types of image relationships.
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
@@ -449,20 +603,26 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-mia-bench-towards-better-instruction-following-evaluation-of-multimodal-llms"></a>**MIA-Bench: Towards Better Instruction Following Evaluation of Multimodal LLMs**<br><sub>Apple, The Hong Kong University of Science and Technology</sub> | ICLR 2025 | [Paper](https://machinelearning.apple.com/research/towards-better-instruction-following) · [Code](https://github.com/apple/ml-mia-bench) · [Data](https://huggingface.co/datasets/apple/MIA-Bench) |
 | <a id="paper-2504-07957"></a>**MM-IFEngine: Towards Multimodal Instruction Following**<br><sub>Fudan University, Shanghai Innovation Institute</sub> | ICCV 2025 | [Paper](https://arxiv.org/abs/2504.07957) · [Code](https://github.com/SYuan03/MM-IFEngine) · [Data](https://huggingface.co/datasets/ChrisDing1105/MMIF-23k) · [Project](https://syuan03.github.io/MM-IFEngine/) |
 | <a id="paper-2306-13394"></a>**MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models**<br><sub>Nanjing University, Tencent Youtu Lab, Xiamen University, CASIA</sub> | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2306.13394) · [Code](https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/tree/Evaluation) · [Data](https://huggingface.co/datasets/lmms-lab/MME) |
+| <a id="paper-2408-02718"></a>**MMIU: Multimodal Multi-image Understanding for Evaluating Large Vision-Language Models**<br><sub>Shanghai Jiao Tong University, Shanghai AI Laboratory, The University of Hong Kong, SenseTime Research, Tsinghua University</sub> | ICLR 2025 | [Paper](https://arxiv.org/abs/2408.02718) · [Proceedings](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5f92032278b1c70946e0b753068de51e-Abstract-Conference.html) · [Code](https://github.com/OpenGVLab/MMIU) · [Data](https://huggingface.co/datasets/FanqingM/MMIU-Benchmark) · [Project](https://mmiu-bench.github.io/) |
 | <a id="paper-2601-03198"></a>**Empowering Reliable Visual-Centric Instruction Following in MLLMs**<br><sub>The Hong Kong University of Science and Technology, Pennsylvania State University</sub> | ACL Findings 2026 | [Paper](https://arxiv.org/abs/2601.03198) · [Code](https://github.com/KerenWLHe/VC-IFEval) · [Data](https://huggingface.co/datasets/KerenStone/VCIF-10k) |
 | [↗ TokenSwap: Benchmarking and Reducing the Modality Gap in Multimodal LLMs](#paper-2607-28640) | NeurIPS 2026 | — |
 
-**Others:** VQAv2, GQA, OK-VQA, TextVQA, VizWiz, Visual7W, BLINK, MME-RealWorld, M3IT, ShareGPT4Video, VideoMME
+**Others:** VQAv2, GQA, OK-VQA, TextVQA, VizWiz, Visual7W, BLINK, MME-RealWorld, M3IT, ShareGPT4Video, VideoMME, MMInstruct
 
-### Alignment Learning Benchmarks
+<a id="alignment-learning-benchmarks"></a>
+
+### Preference Calibration Benchmarks
+
+- `T + R` RLHF-V provides human corrections. `R + E` LLaVA-RLHF pairs preference data for reward modeling with MMHal-Bench for evaluation. `T + R + E` SPA-VL supports all three uses.
+- `E` POPE, MMHal-Bench and HallusionBench test visual grounding and hallucination. Lingua-SafetyBench tests safety across languages.
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
 | <a id="paper-2305-10355"></a>**Evaluating Object Hallucination in Large Vision-Language Models**<br><sub>Gaoling School of Artificial Intelligence, Renmin University of China, School of Information, Renmin University of China, Beijing Key Laboratory of Big Data Management and Analysis Methods, Meituan Group</sub> | EMNLP 2023 | [Paper](https://arxiv.org/pdf/2305.10355) · [Code](https://github.com/RUCAIBox/POPE) · [Data](https://huggingface.co/datasets/rucaibox/pope) |
-| [↗ Aligning Large Multimodal Models with Factually Augmented RLHF](#paper-2309-14525) | ACL Findings 2024 | [MMHal code](https://github.com/Shengcao-Cao/MMHal-Bench) · [MMHal data](https://huggingface.co/datasets/Shengcao/MMHal-Bench) · [Training data](https://huggingface.co/datasets/zhiqings/LLaVA-RLHF-Data) |
+| [↗ Aligning Large Multimodal Models with Factually Augmented RLHF](#paper-2309-14525) | ACL Findings 2024 | [MMHal code](https://github.com/llava-rlhf/LLaVA-RLHF/tree/main/Eval) · [MMHal data](https://huggingface.co/datasets/Shengcao1006/MMHal-Bench) · [Training data](https://huggingface.co/datasets/zhiqings/LLaVA-RLHF-Data) |
 | <a id="paper-2311-07397"></a>**AMBER: An LLM-free Multi-dimensional Benchmark for MLLMs Hallucination Evaluation**<br><sub>Beijing Jiaotong University, Alibaba Group, Peng Cheng Laboratory</sub> | arXiv 2023 | [Paper](https://arxiv.org/abs/2311.07397) · [Code](https://github.com/junyangwang0410/AMBER) · [Data](https://huggingface.co/datasets/visual-preference/AMBER) |
 | <a id="paper-2310-14566"></a>**HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models**<br><sub>University of Maryland, College Park</sub> | CVPR 2024 | [Paper](https://arxiv.org/pdf/2310.14566) · [Code](https://github.com/tianyi-lab/HallusionBench) · [Data](https://huggingface.co/datasets/tianyi-lab/HallusionBench) |
-| [↗ RLHF-V: Towards Trustworthy MLLMs via Behavior Alignment from Fine-grained Correctional Human Feedback](#paper-2312-00849) | CVPR 2024 | [Data](https://huggingface.co/datasets/OpenGVLab/RLHF-V-Dataset) |
+| [↗ RLHF-V: Towards Trustworthy MLLMs via Behavior Alignment from Fine-grained Correctional Human Feedback](#paper-2312-00849) | CVPR 2024 | [Data](https://huggingface.co/datasets/openbmb/RLHF-V-Dataset) |
 | <a id="paper-2402-02207"></a>**Safety Fine-Tuning at (Almost) No Cost: A Baseline for Vision Large Language Models**<br><sub>University of Edinburgh, EPFL</sub> | ICML 2024 | [Paper](https://arxiv.org/abs/2402.02207) · [Code](https://github.com/ys-zong/VLGuard) · [Data](https://huggingface.co/datasets/ys-zong/VLGuard) · [Project](https://ys-zong.github.io/VLGuard/) |
 | <a id="paper-2406-12030"></a>**SPA-VL: A Comprehensive Safety Preference Alignment Dataset for Vision Language Models**<br><sub>University of Science and Technology of China, Shanghai AI Laboratory</sub> | CVPR 2025 | [Paper](https://arxiv.org/abs/2406.12030) · [Code](https://github.com/echosechen/spa-vl-rlhf) · [Data](https://huggingface.co/datasets/sqrti/SPA-VL) |
 | <a id="paper-2311-05608"></a>**Lingua-SafetyBench: A Benchmark for Safety Evaluation of Multilingual Vision–Language Models**<br><sub>Nanjing University of Science and Technology, National University of Singapore, University of Wisconsin–Madison, University of the Chinese Academy of Sciences, University of Science and Technology of China</sub> | IEEE TIFS 2027 | [Paper](https://arxiv.org/abs/2601.22737) · [Journal](https://doi.org/10.1109/TIFS.2026.3757605) · [Code](https://github.com/zsxr15/Lingua-SafetyBench) · [Data](https://huggingface.co/datasets/leaf-pear/Lingua-SafetyBench) |
@@ -478,6 +638,9 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 <a id="reasoning-enhancement-benchmarks"></a>
 
 ### Reason Enhancement Benchmarks
+
+- `T + E` ScienceQA and AI2D provide separate training and test examples for science questions and diagram understanding.
+- `E` MMMU, MathVista, PuzzleBench and MME-Reasoning test problem solving. MME-CoT also measures the quality, robustness and efficiency of reasoning.
 
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
@@ -496,6 +659,9 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 
 ### Domain Adaptation Benchmarks
 
+- `T + E` DocVQA, ChartX and Mind2Web cover document questions, chart interpretation and web navigation.
+- `E` OCRBench tests text recognition and understanding. ScreenSpot tests whether a model can locate the requested interface element.
+
 | Paper / affiliation | Venue | Resources |
 | :--- | :--- | :--- |
 | <a id="paper-2007-00398"></a>**DocVQA: A Dataset for VQA on Document Images**<br><sub>CVIT, IIIT Hyderabad, India, Computer Vision Center, UAB, Spain</sub> | WACV 2021 | [Paper](https://arxiv.org/pdf/2007.00398) · [Code](https://github.com/answer-extraction/DocVQA) · [Data](https://rrc.cvc.uab.es/?ch=17) |
@@ -507,6 +673,15 @@ Multimodal Large Language Models (MLLMs) have reshaped AI by enabling perception
 | <a id="paper-2003-10286"></a>**PathVQA: 30000+ Questions for Medical Visual Question Answering**<br><sub>University of California San Diego, Carnegie Mellon University</sub> | arXiv 2020 | [Paper](https://arxiv.org/abs/2003.10286) · [Code](https://github.com/UCSD-AI4H/PathVQA) · [Data](https://github.com/UCSD-AI4H/PathVQA) |
 
 **Others:** AndroidControl-Low, AndroidControl-High, GUI-Odyssey, ScreenSpot-Pro, GUI-Act-Web, OmniAct-Web, ChartQA, InfoVQA, TextVQA, ST-VQA
+
+### Evaluation Reliability
+
+For reference-based scores, report the metric and answer parser. For open-ended ratings or pairwise wins, report the judge, prompt and response order. Four checks help interpret a change in score.
+
+- **Data contamination.** Check for reused images and image–answer pairs. With shuffled answer options, [ScienceQA test accuracy](https://aclanthology.org/2025.findings-emnlp.556.pdf#page=5) remained 5.4–6.6 percentage points higher in runs exposed to test data than in the clean run.
+- **Judge bias.** Control answer length and swap candidate order. [Expanding answers without changing their intent](https://arxiv.org/pdf/2402.04788#page=8) raised mean ratings by 0.60 points for GPT-4V and 0.75 for Gemini-Pro-Vision on a five-point scale.
+- **Answer parsing.** Re-score the same outputs with a second parser. On [MMBench-dev](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/00959-supp.pdf#page=11), Qwen-VL-Chat led Qwen-VL-Plus by 13.0 percentage points with exact matching. All four model-based extractors reversed the ranking.
+- **Benchmark saturation.** Inspect subtask scores. On MME, InternVL2-4B and [Chimera-4B](https://arxiv.org/abs/2412.05983) both scored 200/200 on object existence ([supplement, Table 3](https://openaccess.thecvf.com/content/ICCV2025/supplemental/Peng_Chimera_Improving_Generalist_ICCV_2025_supplemental.pdf#page=2)). InternVL2-4B led by 20 points on position and 30 on OCR.
 
 ---
 
@@ -522,7 +697,7 @@ If this repository or the associated survey is useful for your research, please 
 
 ```bibtex
 @article{zhang2026survey,
-  title={A Survey on Post-Training of Multimodal Large Language Models},
+  title={A Survey on Post-training of Multimodal Large Language Models},
   author={Haonan Zhang and Pengpeng Zeng and Libin Cao and Wenrui Lai and
           Jinlong Li and Duo Peng and Yi Bin and Xuanhan Wang and Ji Zhang and
           Jingkuan Song and Nicu Sebe and Yuchuan Wu and Yongbin Li and
